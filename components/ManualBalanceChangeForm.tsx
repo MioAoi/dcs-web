@@ -21,7 +21,7 @@ export default function ManualBalanceChangeForm({
     ) : null;
 
     async function handleCashChange(increase: boolean) {
-        const response = await fetch("/api/changebalance", {
+        const response = await fetch("/api/balanceChange", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -45,7 +45,7 @@ export default function ManualBalanceChangeForm({
     }
 
     async function handleBonusChange(increase: boolean) {
-        const response = await fetch("/api/changebalance", {
+        const response = await fetch("/api/balanceChange", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

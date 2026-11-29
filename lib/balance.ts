@@ -1,7 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import { LedgerEntryType } from "@/generated/prisma/enums";
+import { messages } from "@/lib/messages";
 
-export async function changeBalance(userId: number, cashDelta: number, bonusDelta: number, note: string) {
+export async function changeBalance(userId: number, cashDelta: number, bonusDelta: number, note: string):
+Promise<Response | undefined> {
+    const user = await prisma.user.findUnique({
+        where: { id: userId }
+    });
+    if (!user) {
+        return Response.json({ success: false, message: messages.e404_userId }, { status: 404 });
+    }
     await prisma.ledger.create({
         data: {
             userId: userId,

@@ -20,6 +20,10 @@ export const messages = {
         "无效的命令",
     e400_goodsExists:
         "商品已存在",
+    e400_numeric:
+        "数值格式不正确",
+    e400_tooLong:
+        "输入过长",
     e400:
         "请求参数错误",
 
@@ -48,6 +52,8 @@ export const messages = {
         "非可用充值套餐",
     e404_goods:
         "商品不存在",
+    e404_userId:
+        "对应id的用户不存在",
 
     e409_regUsername: 
         "用户名已存在",
