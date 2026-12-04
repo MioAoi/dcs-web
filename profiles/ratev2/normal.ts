@@ -14,7 +14,7 @@ export default function Rater(
     let rate = states.rate || 0;
     let gauge = states.gauge || 0;
 
-    if (localDayMinutes == 1080)
+    if (localDayMinutes == 240)
         gauge = 0;
 
     // 基础费率

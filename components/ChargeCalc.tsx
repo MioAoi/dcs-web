@@ -3,7 +3,7 @@ import { useState } from "react";
 import { formatMoneyFen } from "@/lib/money";
 import { calculateCharge } from "@/lib/pricingv2";
 import DatetimeInput from "@/components/DatetimeInput";
-import rater from "@/profiles/ratev2/test";
+import rater from "@/profiles/ratev2/normal";
 
 type RateSegment = {
     startMinute: number;
