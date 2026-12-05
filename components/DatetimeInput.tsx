@@ -98,7 +98,7 @@ export default function DatetimeInput({
             <b style={{
                 color: isHoliday(value) ? 'var(--color-success)' : 'var(--cnt-blue2)' 
             }}>({weekdays[new Date(value - 14400000).getDay()]})</b>
-            
+            <br/>
             <select value={parts.hourTens} onChange={e => {
                 update('hourTens', parseInt(e.target.value));
             }}>

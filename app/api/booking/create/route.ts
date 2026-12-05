@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/prisma";
+import { requireStaff} from "@/lib/auth";
+import { messages } from "@/lib/messages";
 
 async function createBooking({ startTime, endTime, console, usernames }: { startTime: Date, endTime: Date, console: string, usernames: string[] }) {
     const userIds = await prisma.user.findMany({
@@ -30,6 +32,9 @@ async function createBooking({ startTime, endTime, console, usernames }: { start
 }
 
 export async function POST(request: Request) {
+    if (!(await requireStaff())) {
+        return Response.json({ error: messages.e403_requireStaff });
+    }
     const body = await request.json();
     const booking = await createBooking({
         startTime: new Date(body.startTime),

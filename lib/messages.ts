@@ -24,6 +24,8 @@ export const messages = {
         "数值格式不正确",
     e400_tooLong:
         "输入过长",
+    e400_missing:
+        "缺少必要参数",
     e400:
         "请求参数错误",
 

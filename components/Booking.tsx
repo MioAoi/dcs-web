@@ -2,8 +2,8 @@
 import { useState } from "react";
 import UserOneline from "@/components/UserOneline";
 import type { User } from "@/generated/prisma/client";
-import SvgIcon from "@/components/SvgIcon";
 import { formatFLTToMinutes, formatRelativeFLTToMinutes } from "@/lib/datetime";
+import DatetimeInput from "@/components/DatetimeInput";
 
 type Booking = {
     id: number;
@@ -19,8 +19,8 @@ type Booking = {
 }
 
 export function BookingCreatePanel({ consoles }: { consoles: { name: string, desc: string }[] }) {
-    const [startTime, setStartTime] = useState("");
-    const [endTime, setEndTime] = useState("");
+    const [startTime, setStartTime] = useState(Date.now());
+    const [endTime, setEndTime] = useState(Date.now());
     const [console, setConsole] = useState("");
     const [usernames, setUsernames] = useState("");
 
@@ -42,16 +42,15 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
         <div className="windowlike master-width">
             <h3>新建包机场事件</h3>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline" }}>
-                <label className="info-label">开始时间</label><input className="info-input" type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+                <label className="info-label">开始时间</label><DatetimeInput value={startTime} onChange={(value) => setStartTime(value)} />
             </div>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline" }}>
-                <label className="info-label">结束时间</label><input className="info-input" type="datetime-local" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+                <label className="info-label">结束时间</label><DatetimeInput value={endTime} onChange={(value) => setEndTime(value)} />
             </div>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline", marginTop: "0.5rem" }}>
                 <label className="info-label">机台</label>
                 <select className="info-input" value={console} onChange={(e) => setConsole(e.target.value)}>
                     <option value="">--请选择机台--</option>
-                    <option value="all">包场</option>
                     {consoles.map((console) => (
                         <option key={console.name} value={console.name}>
                             {console.desc}
@@ -69,6 +68,25 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
 }
 
 export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: Booking, users: { user: User }[], consoleDesc: string }) {
+    async function handleDelete() {
+        const response = await fetch(`/api/booking/delete`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ id: booking.id })
+        });
+        if (!response.ok) {
+            setError("删除失败");
+        } else {
+            setMessage("删除成功，3秒后刷新");
+            setTimeout(() => {
+                window.location.reload();
+            }, 3000);
+        }
+    }
+    const [message, setMessage] = useState(""); 
+    const [error, setError] = useState(""); 
     return (
         <div className="windowlike master-width">
             <h5>{consoleDesc} {users.length}人</h5>
@@ -79,10 +97,14 @@ export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: B
                     );
                 })}
             </div>
-            <div className="leftwide" style={{ marginTop: "0.5rem" }}>
-                <span className="info-value"><SvgIcon name="enter" correctAlign={true}/> {formatFLTToMinutes(booking.startTime.getTime(), false)}</span>
-                <span className="info-value"><SvgIcon name="exit" correctAlign={true}/> {formatRelativeFLTToMinutes(booking.endTime.getTime(), booking.startTime.getTime())}</span>
+            <div style={{ display: "grid", marginTop: "0.5rem", columnGap: "1rem", gridTemplateColumns: "3fr 1fr", alignItems: "baseline" }}>
+                <span className="info-value">
+                    {formatFLTToMinutes(booking.startTime.getTime(), false)} 至 {formatRelativeFLTToMinutes(booking.endTime.getTime(), booking.startTime.getTime())}<br/>
+                    {message ? <p className="success">{message}</p> : error ? <p className="error">{error}</p> : `\u3000`}
+                </span>
+                <button className="danger" onClick={handleDelete}>删除</button>
             </div>
+            
         </div>
     );
 }
