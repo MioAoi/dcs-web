@@ -114,6 +114,27 @@ export async function getVenueBooking() {
     return currentVenueBooking;
 }
 
+export async function getComingBookings(until: Date) {
+    const comingBookings = await prisma.booking.findMany({
+        where: {
+            startTime: {
+                lt: until
+            },
+            endTime: {
+                gt: new Date()
+            }
+        },
+        include: {
+            users: {
+                include: {
+                    user: true
+                }
+            }
+        }
+    });
+    return comingBookings;
+}
+
 export async function userHasCurrentBooking(userId: number) {
     const currentBookings = await prisma.booking.findMany({
         where: {

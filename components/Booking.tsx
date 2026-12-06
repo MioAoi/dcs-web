@@ -32,7 +32,7 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ startTime, endTime, console, usernames: usernames.split(',').map(u => u.trim()) }),
+            body: JSON.stringify({ startTime, endTime, console, usernames: Array.from(new Set(usernames.split(',').map(u => u.trim()))) }),
         });
         const result = await response.json();
         if (result.error) {

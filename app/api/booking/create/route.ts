@@ -46,6 +46,10 @@ export async function POST(request: Request) {
         });
         return new Response(JSON.stringify(booking), { status: 200 });
     } catch (error) {
-        return Response.json({ error: (error as Error).message }, { status: 400 });
+        if (error instanceof Error && error.message.startsWith("未找到用户:")) {
+            return Response.json({ error: error.message }, { status: 404 });
+        } else {
+            throw error;
+        }
     }
 }

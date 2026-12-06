@@ -4,11 +4,11 @@ import { getCurrentVisit } from "@/lib/visits";
 import LeaveButton from "@/components/LeaveButton";
 import { requireUserOrRedirect } from "@/lib/auth";
 import { formatMoneyFen } from "@/lib/money";
-import { loadCurrentPricingv2 } from "@/lib/load";
+import { loadCurrentPricingv2, loadConsoles } from "@/lib/load";
 import fs from "fs";
 import path from "path";
-import { formatFLTToMinutes, greeting } from "@/lib/datetime";
-import { getUserPass, getUserTotalSpent, userHasCurrentBooking, getVenueBooking } from "@/lib/users";
+import { formatFLTToMinutes, greeting, formatRelativeFLTToMinutes } from "@/lib/datetime";
+import { getUserPass, getUserTotalSpent, userHasCurrentBooking, getVenueBooking, getComingBookings } from "@/lib/users";
 import { QRCodeSVG } from "qrcode.react";
 import PlayerNavigation from "@/components/PlayerNavigation";
 import UserPricingSummary from "@/components/UserPricingSummary";
@@ -37,6 +37,9 @@ export default async function Dashboard() {
 
     const scanDoorActive = fs.readFileSync(path.join(process.cwd(), "扫码开门启用否.txt"), "utf-8").charAt(0) === "y";
     const antcpCharge = currentVisit ? calculateCharge(currentVisit.enteredAt, new Date(), currentPricing.rater).total * user.chargeMultiplier : undefined;
+
+    const consoles = await loadConsoles();
+    const comingBookings = await getComingBookings(new Date(Date.now() + 86400000));
 
     return (
         <main>
@@ -111,6 +114,15 @@ export default async function Dashboard() {
                 {user.balance >= admissionBalance && announcements.message4Paid.map((msg, index) => (
                     <span key={index} >{msg}<br/></span>
                 ))}
+            </div>
+            <div className="master-width windowlike">
+                {comingBookings.map((booking, index) => (<div className="nulldiv" key={index}>
+                    <h5>
+                        【包】{consoles.find(c => c.name === booking.console)?.desc || ""} {booking.users.length} 人
+                    </h5>
+                    <span className="info-value">{formatFLTToMinutes(booking.startTime.getTime(), false)} 至 {formatRelativeFLTToMinutes(booking.endTime.getTime(), booking.startTime.getTime())}</span>
+                </div>))}
+                {comingBookings.length === 0 && <h5>24h 内无包机场</h5>}
             </div>
         </main>
     );
