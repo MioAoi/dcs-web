@@ -23,6 +23,8 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     const [endTime, setEndTime] = useState(Date.now());
     const [console, setConsole] = useState("");
     const [usernames, setUsernames] = useState("");
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
 
     async function handleSubmit() {
         const response = await fetch("/api/booking/create", {
@@ -33,8 +35,14 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
             body: JSON.stringify({ startTime, endTime, console, usernames: usernames.split(',').map(u => u.trim()) }),
         });
         const result = await response.json();
-        if (result) {
-            location.reload();
+        if (result.error) {
+            setError(result.error);
+        } else {
+            setMessage("创建成功，3秒后刷新");
+            setError("");
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
         }
     }
     
@@ -63,6 +71,8 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
             </div>
             <p>多个用户以逗号分隔</p>
             <button onClick={handleSubmit}>提交</button>
+            {message && <p className="success">{message}</p>}
+            {error && <p className="error">{error}</p>}
         </div>
     );
 }
@@ -80,6 +90,7 @@ export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: B
             setError("删除失败");
         } else {
             setMessage("删除成功，3秒后刷新");
+            setError("");
             setTimeout(() => {
                 window.location.reload();
             }, 3000);
