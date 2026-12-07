@@ -26,6 +26,8 @@ export const messages = {
         "输入过长",
     e400_missing:
         "缺少必要参数",
+    e400_user:
+        "用户信息错误",
     e400:
         "请求参数错误",
 
@@ -43,6 +45,8 @@ export const messages = {
 
     e403: 
         "无权限",
+    e403_bot:
+        "Bot无权限",
     e403_otherUser: 
         "你无权操作其他用户",
     e403_requireStaff: 

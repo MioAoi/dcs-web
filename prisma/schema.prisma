@@ -188,3 +188,18 @@ model Purchase {
   user User @relation(fields: [userId], references: [id])
   createdAt DateTime @default(now())
 }
+
+enum FeedCategory {
+  VISIT
+  SHOP
+  BOOKING
+  OTHER
+}
+
+model Feed {
+  id Int @id @default(autoincrement())
+  category FeedCategory
+  type String
+  createdAt DateTime @default(now())
+  payload Json
+}

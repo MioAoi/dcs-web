@@ -4,6 +4,9 @@ import { LedgerEntryType } from "@/generated/prisma/enums";
 import { updateBalanceCache } from "@/lib/balance";
 import { loadCurrentPricingv2 } from "@/lib/load";
 import { getUserPassMultiplier } from "@/lib/users";
+import { messages } from "@/lib/messages";
+import { bytesToBase260 } from "@/lib/base260";
+import crypto from "crypto";
 
 export async function getCurrentVisit(userID: number) {
     return await prisma.visit.findFirst({
@@ -27,6 +30,45 @@ export async function getLastVisitDuration(userID: number) {
     });
     if (!lastVisit || !lastVisit.leftAt) return null;
     return lastVisit.leftAt.getTime() - lastVisit.enteredAt.getTime();
+}
+
+export async function startVisit(userId: number) {
+    await prisma.$transaction(async (tx) => {
+        const user = await tx.user.findUnique({
+            where: {
+                id: userId
+            }
+        });
+        if (!user) throw new Error(messages.e400_user);
+        const currentVisit = await tx.visit.findFirst({
+            where: {
+                userId: userId,
+                leftAt: null
+            },
+            orderBy: {
+                enteredAt: "desc"
+            }
+        });
+        if (currentVisit) throw new Error(messages.e400_alreadyInVenue);
+        await tx.visit.create({
+            data: {
+                userId: userId,
+                enteredAt: new Date(),
+                token: bytesToBase260(crypto.randomBytes(16), true),
+            }
+        });
+        await tx.feed.create({
+            data: {
+                category: "VISIT",
+                type: "enter",
+                payload: {
+                    username: user.username,
+                    nickname: user.nickname,
+                    time: new Date()
+                },
+            },
+        });
+    });
 }
 
 export async function completeVisit(userId: number) {

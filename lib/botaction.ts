@@ -1,10 +1,9 @@
-import { User } from "@/generated/prisma/client";
-
 export const actionList = [
     "getPresentUsers",
     "purchase",
     "getBalance",
     "bindQq",
+    "getFeeds"
 ]
 
 import { getInVenueList } from "@/lib/users"
