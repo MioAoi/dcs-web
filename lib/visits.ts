@@ -111,7 +111,18 @@ export async function completeVisit(userId: number) {
                 }
             },
         });
-        
+        await tx.feed.create({
+            data: {
+                category: "VISIT",
+                type: "leave",
+                payload: {
+                    username: visit.user.username,
+                    nickname: visit.user.nickname,
+                    charge: charge,
+                    time: leftAt
+                },
+            },
+        });
     });
     await updateBalanceCache(userId);
 }

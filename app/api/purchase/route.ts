@@ -36,6 +36,20 @@ export async function POST(request: Request) {
                 type: LedgerEntryType.SHOP
             }
         })
+        await tx.feed.create({
+            data: {
+                category: "SHOP",
+                type: "purchase",
+                payload: {
+                    username: currentUser.username,
+                    nickname: currentUser.nickname,
+                    goodsName: goods.dispName,
+                    amount: amount,
+                    total: total,
+                    time: new Date()
+                },
+            },
+        });
     })
     await updateBalanceCache(currentUser.id);
     return Response.json({ success: true });
