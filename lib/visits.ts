@@ -33,6 +33,11 @@ export async function getLastVisitDuration(userID: number) {
 }
 
 export async function startVisit(userId: number) {
+    const inVenueCount = await prisma.visit.count({
+        where: {
+            leftAt: null
+        }
+    });
     await prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({
             where: {
@@ -64,7 +69,8 @@ export async function startVisit(userId: number) {
                 payload: {
                     username: user.username,
                     nickname: user.nickname,
-                    time: new Date()
+                    time: new Date(),
+                    inVenueCount: inVenueCount + 1
                 },
             },
         });
@@ -73,6 +79,11 @@ export async function startVisit(userId: number) {
 
 export async function completeVisit(userId: number) {
     const currentPricing = await loadCurrentPricingv2();
+    const inVenueCount = await prisma.visit.count({
+        where: {
+            leftAt: null
+        }
+    });
     await prisma.$transaction(async (tx) => {
         const visit = await tx.visit.findFirst({
             where: {
@@ -119,7 +130,8 @@ export async function completeVisit(userId: number) {
                     username: visit.user.username,
                     nickname: visit.user.nickname,
                     charge: charge,
-                    time: leftAt
+                    time: leftAt,
+                    inVenueCount: inVenueCount - 1
                 },
             },
         });
