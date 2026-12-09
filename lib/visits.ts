@@ -6,6 +6,7 @@ import { loadCurrentPricingv2 } from "@/lib/load";
 import { getUserPassMultiplier } from "@/lib/users";
 import { messages } from "@/lib/messages";
 import { bytesToBase260 } from "@/lib/base260";
+import { getInVenueCount } from '@/lib/users'
 import crypto from "crypto";
 
 export async function getCurrentVisit(userID: number) {
@@ -33,17 +34,13 @@ export async function getLastVisitDuration(userID: number) {
 }
 
 export async function startVisit(userId: number) {
-    const inVenueCount = await prisma.visit.count({
+    const user = await prisma.user.findUnique({
         where: {
-            leftAt: null
+            id: userId
         }
     });
+    if (!user) throw new Error(messages.e400_user);
     await prisma.$transaction(async (tx) => {
-        const user = await tx.user.findUnique({
-            where: {
-                id: userId
-            }
-        });
         if (!user) throw new Error(messages.e400_user);
         const currentVisit = await tx.visit.findFirst({
             where: {
@@ -62,28 +59,32 @@ export async function startVisit(userId: number) {
                 token: bytesToBase260(crypto.randomBytes(16), true),
             }
         });
-        await tx.feed.create({
-            data: {
-                category: "VISIT",
-                type: "enter",
-                payload: {
-                    username: user.username,
-                    nickname: user.nickname,
-                    time: new Date(),
-                    inVenueCount: inVenueCount + 1
-                },
+    });
+    const inVenueCount = await getInVenueCount();
+    await prisma.feed.create({
+        data: {
+            category: "VISIT",
+            type: "enter",
+            payload: {
+                username: user.username,
+                nickname: user.nickname,
+                time: new Date(),
+                inVenueCount: `${inVenueCount.customers}p+${inVenueCount.staffs}s`
             },
-        });
+        },
     });
 }
 
 export async function completeVisit(userId: number) {
     const currentPricing = await loadCurrentPricingv2();
-    const inVenueCount = await prisma.visit.count({
+    const user = await prisma.user.findUnique({
         where: {
-            leftAt: null
+            id: userId
         }
     });
+    let charge = 0;
+    if (!user) throw new Error(messages.e400_user);
+    const inVenueCount = await getInVenueCount();
     await prisma.$transaction(async (tx) => {
         const visit = await tx.visit.findFirst({
             where: {
@@ -99,7 +100,7 @@ export async function completeVisit(userId: number) {
         
         const leftAt = new Date();
         const userPassMultiplier = await getUserPassMultiplier(userId);
-        const charge = calculateCharge(visit.enteredAt, leftAt, currentPricing.rater).total * (Math.abs(visit.user.chargeMultiplier) ?? 1) * userPassMultiplier;
+        charge = calculateCharge(visit.enteredAt, leftAt, currentPricing.rater).total * (Math.abs(visit.user.chargeMultiplier) ?? 1) * userPassMultiplier;
 
         const bonusChange = -Math.min(charge, visit.user.bonusBalance);
         const cashChange = -(charge + bonusChange);
@@ -122,19 +123,19 @@ export async function completeVisit(userId: number) {
                 }
             },
         });
-        await tx.feed.create({
-            data: {
-                category: "VISIT",
-                type: "leave",
-                payload: {
-                    username: visit.user.username,
-                    nickname: visit.user.nickname,
-                    charge: charge,
-                    time: leftAt,
-                    inVenueCount: inVenueCount - 1
-                },
-            },
-        });
     });
     await updateBalanceCache(userId);
+    await prisma.feed.create({
+        data: {
+            category: "VISIT",
+            type: "leave",
+            payload: {
+                username: user.username,
+                nickname: user.nickname,
+                charge: charge,
+                time: new Date(),
+                inVenueCount: `${inVenueCount.customers}p+${inVenueCount.staffs}s`
+            },
+        },
+    });
 }
