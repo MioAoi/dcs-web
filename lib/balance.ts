@@ -10,6 +10,7 @@ interface Diet {
     cash: number;
     bonus: number;
     bonusExpires?: number;
+    stock: number | null;
 }
 
 export async function changeBalance(userId: number, cashDelta: number, bonusDelta: number, note: string):
@@ -202,6 +203,42 @@ export async function deductBalance(
 }
 
 export async function createDeposit(userId: number, diet: Diet, manualTimeStamp: string | null){
+    // 对于限量的套餐，先检查对应时段的充值记录里是否已经用满
+    // 如果用满，则超次的充值不赠点
+    const prevDepositCount = await prisma.deposit.count({
+        where: {
+            userId,
+            dietName: diet.name,
+            ledgerEntry: {
+                createdAt: {
+                    gte: new Date(diet.availFrom || 0),
+                    lt: new Date(diet.availTill || Infinity)
+                }
+            }
+        }
+    });
+    if (prevDepositCount >= (diet.stock || Infinity)) {
+        // 仅对该套餐的现金部分上账
+        await prisma.$transaction(async (tx) => {
+            await tx.ledger.create({
+                data: {
+                    userId,
+                    cashChange: diet.cash,
+                    bonusChange: 0,
+                    type: "DEPOSIT",
+                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                    deposit: {
+                        create: {
+                            userId,
+                            dietName: diet.name,
+                            manualTimeStamp: manualTimeStamp || new Date().toISOString()
+                        }
+                    }
+                }
+            });
+        });
+        return;
+    }
     await prisma.$transaction(async (tx) => {
         if (diet.bonusExpires) {
             await tx.ledger.create({

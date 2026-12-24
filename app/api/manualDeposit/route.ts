@@ -11,6 +11,7 @@ interface Diet {
     cash: number;
     bonus: number;
     bonusExpires?: number;
+    stock: number | null;
 }
 const DEPOSIT_DIETS: Diet[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'profiles', 'deposit_diets.json'), 'utf-8'));
 

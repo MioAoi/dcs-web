@@ -68,6 +68,7 @@ export default function DepositDietsPanel({
         <div className="windowlike master-width">
             { manual ? <h3>手动定额充值</h3> : <h3>充值套餐</h3> }
             <div className="generic-vert-grid">
+                <p>对于有限次数的套餐，若已达到上限，则超出的充值仅计现金部分，不计赠点。</p>
                 <div className="tripartite">
                     {diets.map((diet) => (
                         <label className="radio-card" key={diet.name}>
