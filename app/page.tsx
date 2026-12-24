@@ -14,7 +14,6 @@ export default async function Home() {
             <div className="master-width generic-vert-grid invwindow">
                 <NavigateButton href="/login" buttonColor="primary" buttonText="登录" />
                 <NavigateButton href="/register" buttonText="注册" />
-                <NavigateButton href="/stafflogin" buttonText="管理" />
             </div>
         </main>
     );
