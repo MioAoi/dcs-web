@@ -54,7 +54,7 @@ export default function Login() {
 
     return (
         <main>
-            <img src="/images/logo.svg" alt="DCStream logo" />
+            <div className="invwindow master-width"><img src="/images/logo.svg" alt="DCStream logo" /></div>
             <h1>登录</h1>
             <form className="windowlike generic-vert-grid" onSubmit={handleSubmit}>
                 <div><label className="info-label">用户名</label><br/>

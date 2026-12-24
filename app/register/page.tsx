@@ -67,7 +67,7 @@ export default function Register() {
 
     return (
         <main>
-            <img src="/images/logo.svg" alt="DCStream logo" />
+            <div className="invwindow master-width"><img src="/images/logo.svg" alt="DCStream logo" /></div>
             <h1>注册</h1>
 
             <form className="windowlike generic-vert-grid" onSubmit={handleSubmit}>

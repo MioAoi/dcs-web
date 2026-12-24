@@ -31,10 +31,10 @@ export default async function UserPricingSummary({ userId }: { userId: number })
             <div className="nulldive bipartite">
                 <ul>
                     <li className={`${user.chargeMultiplier == 0 ? "strikeout" : ""}`}>时段基率 <span className={`info-value`}>{formatMoneyFen(segmentRate * 60)}</span> 每时</li>
-                    <li className={`${user.chargeMultiplier == 0 ? "strikeout" : admissionBalance == 0 ? "disabled" : ""}`}>进店最低余额 <span className="info-value">{formatMoneyFen(admissionBalance)}</span></li>       
+                    <li className={`${user.chargeMultiplier == 0 ? "strikeout" : admissionBalance == 0 ? "ignorable" : ""}`}>进店最低余额 <span className="info-value">{formatMoneyFen(admissionBalance)}</span></li>       
                 </ul>
                 <ul>
-                    <li className={`${user.chargeMultiplier == 1 ? "disabled" : ""}`}>个人基倍率 <span className="info-value">{formatRatioZhe(user.chargeMultiplier ?? 1)}</span></li>
+                    <li className={`${user.chargeMultiplier == 1 ? "ignorable" : ""}`}>个人基倍率 <span className="info-value">{formatRatioZhe(user.chargeMultiplier ?? 1)}</span></li>
                     { userPassMultiplier != 1 &&
                     <li className={`${user.chargeMultiplier == 0 ? "strikeout" : ""}`}>DCPass 倍率 <span className="info-value">{formatRatioZhe(userPassMultiplier)}</span></li> }
                 </ul>

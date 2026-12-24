@@ -80,9 +80,9 @@ export default function DepositDietsPanel({
                         />
                         <p>充 <b>{formatMoneyFen(diet.cash, false)} </b><br/>
                         赠 <b>{formatMoneyFen(diet.bonus, false)}</b><br/>
-                        { diet.bonusExpires ? <>有效期 <b>{formatTimeMagnitude(diet.bonusExpires)}</b></> : <span className="disabled">不限时</span> }<br/>
-                        { diet.availTill ? <><b>{formatTimeMagnitude(new Date(diet.availTill).getTime() - now.getTime())}</b> 后下架</> : <span className="disabled">常驻</span> }<br/>
-                        <span className={diet.remaining ? "" : "disabled"}>剩 <b>{diet.remaining || '\u221e'}</b> 次</span></p>
+                        { diet.bonusExpires ? <>有效期 <b>{formatTimeMagnitude(diet.bonusExpires)}</b></> : <span className="ignorable">不限时</span> }<br/>
+                        { diet.availTill ? <><b>{formatTimeMagnitude(new Date(diet.availTill).getTime() - now.getTime())}</b> 后下架</> : <span className="ignorable">常驻</span> }<br/>
+                        <span className={diet.remaining ? "" : "ignorable"}>剩 <b>{diet.remaining || '\u221e'}</b> 次</span></p>
                         </label>
                     ))}
                 </div>

@@ -10,7 +10,8 @@ export default async function Home() {
 
     return (
         <main>
-            <img src="/images/logo.svg" alt="DCStream logo" />
+            <div className="invwindow master-width"><img src="/images/logo.svg" alt="DCStream logo" /></div>
+            
             <div className="master-width generic-vert-grid invwindow">
                 <NavigateButton href="/login" buttonColor="primary" buttonText="登录" />
                 <NavigateButton href="/register" buttonText="注册" />
