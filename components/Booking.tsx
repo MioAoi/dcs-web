@@ -1,9 +1,9 @@
 'use client';
 import { useState } from "react";
 import UserOneline from "@/components/UserOneline";
-import type { User } from "@/generated/prisma/client";
 import { formatFLTToMinutes, formatRelativeFLTToMinutes } from "@/lib/datetime";
 import DatetimeSelect from "@/components/DatetimeSelect";
+import { Role } from "@/generated/prisma/enums";
 
 type Booking = {
     id: number;
@@ -77,7 +77,7 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     );
 }
 
-export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: Booking, users: { user: User }[], consoleDesc: string }) {
+export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: Booking, users: { username: string, nickname: string, role: Role, id: number, chargeMultiplier: number }[] , consoleDesc: string }) {
     async function handleDelete() {
         const response = await fetch(`/api/booking/delete`, {
             method: "DELETE",
@@ -102,9 +102,9 @@ export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: B
         <div className="windowlike master-width">
             <h5>{consoleDesc} {users.length}人</h5>
             <div style={{ display: "grid", rowGap: "0rem", margin: "0" }}>
-                {users.map((u) => {
+                {users.map((user) => {
                     return (
-                        <UserOneline key={u.user.id} user={u.user} clickable={true}/>
+                        <UserOneline key={user.id} user={user} clickable={true}/>
                     );
                 })}
             </div>

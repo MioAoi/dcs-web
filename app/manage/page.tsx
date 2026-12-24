@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import ManageNavigation from "@/components/ManageNavigation";
 import { loadConsoles, loadCurrentPricingv2 } from "@/lib/load";
 import { calculateCharge } from "@/lib/pricingv2";
+import { getBalance } from "@/lib/balance";
 
 export default async function PresentUsersPage() {
     await connection();
@@ -17,10 +18,13 @@ export default async function PresentUsersPage() {
         <main>
             <ManageNavigation buttonLogout={true} />
             <h2>在店用户</h2>
-            {inVenueUsers.map(({ user, visit, booking }) => (
+            {inVenueUsers.map(async ({ user, visit, booking }) => (
                 <PresentUser
                     key={user.id}
-                    user={user}
+                    user={{
+                        ...user,
+                        balance: (await getBalance(user.id)).total
+                    }}
                     manageView={true}
                     visit={visit}
                     antcpCharge={booking ? undefined : calculateCharge(visit!.enteredAt, new Date(), currentPricing.rater).total * user.chargeMultiplier}

@@ -48,7 +48,13 @@ export async function getInVenueCount() {
 }
 
 type InVenueUser = {
-    user: User;
+    user: {
+        id: number;
+        username: string;
+        nickname: string;
+        role: string;
+        chargeMultiplier: number;
+    };
     visit: Visit | null;
     booking: Booking | null;
 }
@@ -81,7 +87,13 @@ export async function getInVenueList(): Promise<InVenueUser[]> {
     });
     let inVenueUsers: InVenueUser[] = [];
     inVenueUsers = inVenueUsers.concat(currentUnbookedVisits.map(visit => ({
-        user: visit.user,
+        user: {
+            id: visit.user.id,
+            username: visit.user.username,
+            nickname: visit.user.nickname,
+            role: visit.user.role,
+            chargeMultiplier: visit.user.chargeMultiplier
+        },
         visit: visit,
         booking: null
     })));
@@ -89,7 +101,13 @@ export async function getInVenueList(): Promise<InVenueUser[]> {
     currentBookings.forEach(booking => {
         booking.users.forEach(bookingUser => {
             inVenueUsers.push({
-                user: bookingUser.user,
+                user: {
+                    id: bookingUser.user.id,
+                    username: bookingUser.user.username,
+                    nickname: bookingUser.user.nickname,
+                    role: bookingUser.user.role,
+                    chargeMultiplier: bookingUser.user.chargeMultiplier
+                },
                 visit: null,
                 booking: booking
             });

@@ -4,10 +4,17 @@ import UserOneline from "./UserOneline";
 import { formatMoneyFen } from "@/lib/money";
 import { formatRelativeFLTToMinutes } from "@/lib/datetime";
 import SvgIcon from "./SvgIcon";
-import type { User, Booking, Visit } from "@/generated/prisma/client"
+import type { Booking, Visit } from "@/generated/prisma/client"
 
-export default function PresentUser({ user, visit, booking, manageView, antcpCharge, bookedConsoleDesc, }: { 
-    user: User,
+export default async function PresentUser({ user, visit, booking, manageView, antcpCharge, bookedConsoleDesc, }: { 
+    user: {
+        id: number;
+        username: string;
+        nickname: string;
+        role: string;
+        chargeMultiplier: number;
+        balance?: number;
+    },
     visit: Visit | null,
     manageView: boolean,
     antcpCharge?: number,
@@ -43,7 +50,7 @@ export default function PresentUser({ user, visit, booking, manageView, antcpCha
                         <span className="info-value"><SvgIcon name="event" correctAlign={true}/>&thinsp;{bookedConsoleDesc}</span>
                     ) :
                     manageView ? (
-                        <span className="info-value"><SvgIcon name="wallet" correctAlign={true}/>&thinsp;{formatMoneyFen(user.balance - (antcpCharge ?? 0))}</span>
+                        <span className="info-value"><SvgIcon name="wallet" correctAlign={true}/>&thinsp;{formatMoneyFen((user.balance ?? 0) - (antcpCharge ?? 0))}</span>
                     ) :
                     <span className="info-value">非包机</span>
                     }

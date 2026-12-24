@@ -14,7 +14,15 @@ export default async function BookingPage() {
         include: {
             users: {
                 include: {
-                    user: true
+                    user: {
+                        select: {
+                            id: true,
+                            username: true,
+                            role: true,
+                            chargeMultiplier: true,
+                            nickname: true
+                        }
+                    }
                 }
             }
         }
@@ -27,7 +35,7 @@ export default async function BookingPage() {
                 <p>此页面只显示预告，预约请直接联系工作人员。</p>
             </div>
             {bookings.map((booking) => (
-                <BookingSummaryCard key={booking.id} booking={booking} users={booking.users} consoleDesc={consoles.find(c => c.name === booking.console)?.desc || ""} />
+                <BookingSummaryCard key={booking.id} booking={booking} users={booking.users.map(u => u.user)} consoleDesc={consoles.find(c => c.name === booking.console)?.desc || ""} />
             ))}
         </main>
     );

@@ -14,8 +14,6 @@ export const messages = {
         "已在店",
     e400_notInVenue:
         "未在店",
-    e400_peekCommand:
-        "无效的命令",
     e400_goodsExists:
         "商品已存在",
     e400_numeric:

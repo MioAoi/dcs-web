@@ -26,7 +26,7 @@ export default async function BookingPage() {
             <BookingCreatePanel consoles={consoles} />
             <h3>当前包机场事件</h3>
             {bookings.map((booking) => (
-                <BookingSummaryCard key={booking.id} booking={booking} users={booking.users} consoleDesc={consoles.find(c => c.name === booking.console)?.desc || ""} />
+                <BookingSummaryCard key={booking.id} booking={booking} users={booking.users.map(u => u.user)} consoleDesc={consoles.find(c => c.name === booking.console)?.desc || ""} />
             ))}
         </main>
     );
