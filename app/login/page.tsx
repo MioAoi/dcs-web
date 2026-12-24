@@ -53,7 +53,9 @@ export default function Login() {
     }
 
     return (
-        <main><h1>登录</h1>
+        <main>
+            <img src="/images/logo.svg" alt="DCStream logo" />
+            <h1>登录</h1>
             <form className="windowlike generic-vert-grid" onSubmit={handleSubmit}>
                 <div><label className="info-label">用户名</label><br/>
                 <input
