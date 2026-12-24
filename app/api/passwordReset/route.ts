@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma"
 import { requireStaff, requireAdmin } from "@/lib/auth"
 import { messages } from "@/lib/messages"
 import argon2 from "argon2"
+import { randomBytes } from "crypto"
+import { bytesToBase260 } from "@/lib/base260"
 
 export async function POST(request: Request) {
     if (!(await requireStaff()))
@@ -13,7 +15,7 @@ export async function POST(request: Request) {
     if (user.role == 'ADMIN' && !(await requireAdmin()))
         return Response.json({ success: false, error: messages.e403_requireAdmin }, { status: 403 });
     const userId = user.id;
-    const tempPasswordPlain = Math.random().toString(36).slice(-8);
+    const tempPasswordPlain = bytesToBase260(randomBytes(8));
     const tempPassword = await argon2.hash(tempPasswordPlain);
     await prisma.user.update({
         where: { id: userId },
