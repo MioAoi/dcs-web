@@ -1,9 +1,10 @@
+import { withStaff } from '@/lib/auth';
 import { prisma } from "@/lib/prisma";
 
-export async function POST(request: Request) {
+export const POST = withStaff(async (request: Request) => {
     const { botKey } = await request.json();
-    const result = await prisma.bot.delete({
+    await prisma.bot.delete({
         where: { key: botKey }
     });
-    return Response.json({ success: !!result });
-}
+    return Response.json({ success: true });
+});

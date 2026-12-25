@@ -2,15 +2,11 @@ import { writeFile } from 'fs/promises';
 import path from 'path';
 import { createHash } from 'crypto';
 import sharp from 'sharp';
-import { requireStaff } from '@/lib/auth';
+import { withStaff } from '@/lib/auth';
 import { messages } from '@/lib/messages';
 import { prisma } from '@/lib/prisma'; 
 
-export async function POST(req: Request) {
-    const staff = await requireStaff();
-    if (!staff)
-        return new Response(JSON.stringify({ error: messages.e403_requireStaff }), { status: 401 });
-
+export const POST = withStaff(async (req: Request, { staff }: { staff: any }) => {
     const data = await req.formData();
     const file = data.get('image');
     const name = data.get('name');
@@ -33,4 +29,4 @@ export async function POST(req: Request) {
         },
     });
     return Response.json({ filename: realFilename });
-}
+});

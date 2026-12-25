@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import argon2 from "argon2";
 import { redirect } from "next/navigation";
+import { messages } from "@/lib/messages";
 
 export async function getCurrentUser() {
     const cookieStore = await cookies();
@@ -87,6 +88,15 @@ export async function requireStaffOrRedirect() {
         redirect("/login");
     }
     return staff;
+}
+
+export function withStaff(handler: Function) {
+    return async function(req: Request, ctx: Record<string, any>, ...rest: any[]) {
+        const staff = await requireStaff();
+        if (!staff)
+            return Response.json({ error: messages.e403_requireStaff }, { status: 403 });
+        return handler(req, {...ctx, staff}, ...rest);
+    };
 }
 
 export async function requireAdmin() {

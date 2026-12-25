@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { LedgerEntryType } from "@/generated/prisma/enums";
+import { withStaff } from "@/lib/auth";
 import fs from "fs";
 import { bytesToBase260 } from "@/lib/base260";
 import crypto from "crypto";
@@ -10,7 +10,7 @@ import { createDeposit } from "@/lib/balance";
 
 const depositDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "deposit_diets.json"), "utf-8"));
 
-export async function POST(request: Request) {
+export const POST = withStaff(async (request: Request) => {
     const formData = await request.formData();
     const params: Record<string, string> = {};
     for (const [key, value] of formData.entries()) {
@@ -69,4 +69,4 @@ export async function POST(request: Request) {
         return Response.json({ success: true });
     }
     return Response.json({ success: false }, { status: 400 });
-}
+});

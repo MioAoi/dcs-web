@@ -1,13 +1,11 @@
 import { prisma } from "@/lib/prisma"
-import { requireStaff, requireAdmin } from "@/lib/auth"
+import { withStaff, requireAdmin } from "@/lib/auth"
 import { messages } from "@/lib/messages"
 import argon2 from "argon2"
 import { randomBytes } from "crypto"
 import { bytesToBase260 } from "@/lib/base260"
 
-export async function POST(request: Request) {
-    if (!(await requireStaff()))
-        return Response.json({ success: false, error: messages.e403_requireStaff }, { status: 403 });
+export const POST = withStaff(async (request: Request, { staff }: { staff: any }) => {
     const { username } = await request.json()
     const user = await prisma.user.findUnique({ where: { username } })
     if (!user)
@@ -22,4 +20,4 @@ export async function POST(request: Request) {
         data: { password: tempPassword }
     });
     return new Response(JSON.stringify({ success: true, tempPassword: tempPasswordPlain }))
-}
+});

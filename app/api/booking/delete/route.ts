@@ -1,11 +1,8 @@
 import { prisma } from "@/lib/prisma";
-import { requireStaff } from "@/lib/auth";
+import { withStaff } from "@/lib/auth";
 import { messages } from "@/lib/messages";
 
-export async function DELETE(req: Request) {
-    if (!(await requireStaff())) {
-        return Response.json({ error: messages.e403_requireStaff });
-    }
+export const DELETE = withStaff(async (req: Request) => {
     const body = await req.json();
     const { id } = body;
     if (!id) {
@@ -15,4 +12,4 @@ export async function DELETE(req: Request) {
         where: { id }
     });
     return new Response(JSON.stringify(deletedBooking), { status: 200 });
-}
+});
