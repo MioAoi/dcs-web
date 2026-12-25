@@ -6,6 +6,7 @@ import crypto from "crypto";
 import { updateBalanceCache } from "@/lib/balance";
 import path from "path";
 import { makeSign } from '@/lib/payment';
+import { createDeposit } from "@/lib/balance";
 
 const depositDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "deposit_diets.json"), "utf-8"));
 
@@ -52,61 +53,7 @@ export async function POST(request: Request) {
             if (purpose === 'DEPOSIT') {
                 const diet = depositDiets.find((diet: { name: string; cash: number; bonus: number }) => diet.name === goodsName) || {};
             
-                if (diet.bonusExpires) {
-                    await tx.ledger.create({
-                        data: {
-                            userId: order.userId,
-                            cashChange: diet.cash || 0,
-                            bonusChange: 0,
-                            type: 'DEPOSIT' as LedgerEntryType,
-                            note: `充值: ${goodsName}`,
-                            paymentOrderId: order.id,
-
-                            deposit: {
-                                create: {
-                                    userId: order.userId,
-                                    paymentOrderId: order.id,
-                                    dietName: goodsName
-                                }
-                            }
-                        }
-                    });
-                    const bonusUnit = await tx.bonusUnit.create({
-                        data: {
-                            userId: order.userId,
-                            origAmount: diet.bonus || 0,
-                            remAmount: diet.bonus || 0,
-                            expires: diet.bonusExpires
-                        }
-                    });
-                    await tx.deposit.updateMany({
-                        where: {
-                            paymentOrderId: order.id
-                        },
-                        data: {
-                            bonusUnitId: bonusUnit.id
-                        }
-                    });
-                } else {
-                    await tx.ledger.create({
-                        data: {
-                            userId: order.userId,
-                            cashChange: diet.cash || 0,
-                            bonusChange: diet.bonus || 0,
-                            type: 'DEPOSIT' as LedgerEntryType,
-                            note: `充值: ${goodsName}`,
-                            paymentOrderId: order.id,
-
-                            deposit: {
-                                create: {
-                                    userId: order.userId,
-                                    paymentOrderId: order.id,
-                                    dietName: goodsName
-                                }
-                            }
-                        }
-                    });
-                }
+                await createDeposit(order.userId, diet, null);
             } else {
                 await tx.coupon.create({
                     data: {
