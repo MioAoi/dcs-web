@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import fs from 'fs';
 import path from "path";
 import type { User, Booking, Visit } from "@/generated/prisma/client";
+import type { Tx } from "@/lib/prisma";
 
 export async function userQuery(q: string, smart: boolean): Promise<{users: User[], exact: boolean}> {
     // 开启智能查询时，唯一一致和完全一致的情况返回单体
@@ -30,8 +31,8 @@ export async function userQuery(q: string, smart: boolean): Promise<{users: User
     return { users, exact: false };
 }
 
-export async function getInVenueCount() {
-    const inVenueUsers = await getInVenueList();
+export async function getInVenueCount(db: Tx = prisma) {
+    const inVenueUsers = await getInVenueList(db);
     let { customers, staffs } = { customers: 0, staffs: 0 };
     inVenueUsers.forEach(inVenueUser => {
         if (inVenueUser.user.role == 'CUSTOMER') {
@@ -59,8 +60,8 @@ type InVenueUser = {
     booking: Booking | null;
 }
 
-export async function getInVenueList(): Promise<InVenueUser[]> {
-    const currentUnbookedVisits = await prisma.visit.findMany({
+export async function getInVenueList(db: Tx = prisma): Promise<InVenueUser[]> {
+    const currentUnbookedVisits = await db.visit.findMany({
         where: {
             leftAt: null
         },
@@ -68,7 +69,7 @@ export async function getInVenueList(): Promise<InVenueUser[]> {
             user: true
         }
     });
-    const currentBookings = await prisma.booking.findMany({
+    const currentBookings = await db.booking.findMany({
         where: {
             endTime: {
                 gt: new Date()
@@ -117,8 +118,8 @@ export async function getInVenueList(): Promise<InVenueUser[]> {
     return inVenueUsers;
 }
 
-export async function getVenueBooking() {
-    const currentVenueBooking = await prisma.booking.findFirst({
+export async function getVenueBooking(db: Tx = prisma) {
+    const currentVenueBooking = await db.booking.findFirst({
         where: {
             endTime: {
                 gt: new Date()
@@ -132,8 +133,8 @@ export async function getVenueBooking() {
     return currentVenueBooking;
 }
 
-export async function getComingBookings(until: Date) {
-    const comingBookings = await prisma.booking.findMany({
+export async function getComingBookings(until: Date, db: Tx = prisma) {
+    const comingBookings = await db.booking.findMany({
         where: {
             startTime: {
                 lt: until
@@ -153,8 +154,8 @@ export async function getComingBookings(until: Date) {
     return comingBookings;
 }
 
-export async function userHasCurrentBooking(userId: number) {
-    const currentBookings = await prisma.booking.findMany({
+export async function userHasCurrentBooking(userId: number, db: Tx = prisma) {
+    const currentBookings = await db.booking.findMany({
         where: {
             endTime: {
                 gt: new Date()
@@ -172,8 +173,8 @@ export async function userHasCurrentBooking(userId: number) {
     return currentBookings.length > 0;
 }
 
-export async function getUserCoupons(userId: number) {
-    const coupons = await prisma.coupon.findMany({
+export async function getUserCoupons(userId: number, db: Tx = prisma) {
+    const coupons = await db.coupon.findMany({
         where: {
             userId
         }
@@ -181,7 +182,7 @@ export async function getUserCoupons(userId: number) {
     return coupons;
 }
 
-export async function getUserAvailDepositDiets(userId: number) {
+export async function getUserAvailDepositDiets(userId: number, db: Tx = prisma) {
     const allDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'profiles', 'deposit_diets.json'), 'utf-8'));
     const now = new Date();
     let availDiets = [];
@@ -195,7 +196,7 @@ export async function getUserAvailDepositDiets(userId: number) {
         let usedCount = 0;
         if (diet.stock !== null) {
             // 同名充值套餐只在有效日期范围内计使用次数
-            usedCount = await prisma.deposit.count({
+            usedCount = await db.deposit.count({
                 where: {
                     userId,
                     dietName: diet.name,
@@ -219,8 +220,8 @@ export async function getUserAvailDepositDiets(userId: number) {
 
 }
 
-export async function getUserLatestVisits(userId: number, limit: number = 15) {
-    const visits = await prisma.visit.findMany({
+export async function getUserLatestVisits(userId: number, limit: number = 15, db: Tx = prisma) {
+    const visits = await db.visit.findMany({
         where: {
             userId
         },
@@ -232,8 +233,8 @@ export async function getUserLatestVisits(userId: number, limit: number = 15) {
     return visits;
 }
 
-export async function getUserLatestLedgers(userId: number, limit: number = 15) {
-    const ledgers = await prisma.ledger.findMany({
+export async function getUserLatestLedgers(userId: number, limit: number = 15, db: Tx = prisma) {
+    const ledgers = await db.ledger.findMany({
         where: {
             userId
         },
@@ -245,8 +246,8 @@ export async function getUserLatestLedgers(userId: number, limit: number = 15) {
     return ledgers;
 }
 
-export async function getUserTotalSpent(userId: number, start: Date, end: Date) {
-    const totalSpent = await prisma.visit.aggregate({
+export async function getUserTotalSpent(userId: number, start: Date, end: Date, db: Tx = prisma) {
+    const totalSpent = await db.visit.aggregate({
         where: {
             userId,
             leftAt: {
@@ -261,9 +262,9 @@ export async function getUserTotalSpent(userId: number, start: Date, end: Date) 
     return totalSpent._sum.charge ?? 0;
 }
 
-export async function getTopRecentSpenders(daysLimit = 30, userLimit = 10): Promise<{ userId: number; _sum: { charge: number | null } }[]> {
+export async function getTopRecentSpenders(daysLimit = 30, userLimit = 10, db: Tx = prisma): Promise<{ userId: number; _sum: { charge: number | null } }[]> {
     const since = new Date(Date.now() - daysLimit * 24 * 60 * 60 * 1000);
-    const topSpenders = await prisma.visit.groupBy({
+    const topSpenders = await db.visit.groupBy({
         by: ['userId'],
         _sum: {
             charge: true

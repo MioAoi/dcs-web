@@ -33,29 +33,39 @@ Promise<Response | undefined> {
     await updateBalanceCache(userId);
 }
 
-export async function updateBalanceCache(userId: number) {
-    const cash = await prisma.ledger.aggregate({
+export async function computeBalance(db: Tx, userId: number, at = new Date) {
+    const cash = await db.ledger.aggregate({
         where: { userId: userId },
         _sum: {
             cashChange: true,
         },
     });
-    const bonusNonexp = await prisma.ledger.aggregate({
+    const bonusNonexp = await db.ledger.aggregate({
         where: { userId: userId },
         _sum: {
             bonusChange: true,
         },
     });
-    const expiring = await prisma.bonusUnit.aggregate({
+    const expiring = await db.bonusUnit.aggregate({
         where: { 
             userId: userId,
-            expires: { gt: new Date() },
+            expires: { gt: at },
             remAmount: { gt: 0 },
         },
         _sum: {
             remAmount: true,
         },
     });
+    return {
+        cash: cash._sum.cashChange ?? 0,
+        bonusNonexp: bonusNonexp._sum.bonusChange ?? 0,
+        expiring: expiring._sum.remAmount ?? 0,
+        total: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0)
+    };
+}
+
+export async function updateBalanceCache(userId: number) {
+    const { cash, bonusNonexp, expiring, total } = await computeBalance(prisma, userId);
     const soonestExpiring = await prisma.bonusUnit.findFirst({
         where: {
             userId: userId,
@@ -69,10 +79,10 @@ export async function updateBalanceCache(userId: number) {
     await prisma.user.update({
         where: { id: userId },
         data: {
-            cashBalance: cash._sum.cashChange ?? 0,
-            bonusBalance: (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
-            expiringBalance: expiring._sum.remAmount ?? 0,
-            balance: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
+            cashBalance: cash,
+            bonusBalance: bonusNonexp + expiring,
+            expiringBalance: expiring,
+            balance: total,
             balanceCacheStales: soonestExpiring?.expires ?? null
         }
     });
@@ -122,35 +132,14 @@ export async function getFutureBalance(userId: number, futureDate: Date): Promis
     if (!user) {
         throw new Error("User not found");
     }
-    const cash = await prisma.ledger.aggregate({
-        where: { userId: userId },
-        _sum: {
-            cashChange: true,
-        },
-    });
-    const bonusNonexp = await prisma.ledger.aggregate({
-        where: { userId: userId },
-        _sum: {
-            bonusChange: true,
-        },
-    });
-    const expiring = await prisma.bonusUnit.aggregate({
-        where: { 
-            userId: userId,
-            expires: { gt: futureDate },
-            remAmount: { gt: 0 },
-        },
-        _sum: {
-            remAmount: true,
-        },
-    });
+    const { cash, bonusNonexp, expiring, total } = await computeBalance(prisma, userId, futureDate);
     return {
-        cash: cash._sum.cashChange ?? 0,
-        bonus: (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0),
-        permanent: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0),
-        bonusNonexp: bonusNonexp._sum.bonusChange ?? 0,
-        expiring: expiring._sum.remAmount ?? 0,
-        total: (cash._sum.cashChange ?? 0) + (bonusNonexp._sum.bonusChange ?? 0) + (expiring._sum.remAmount ?? 0)
+        cash: cash,
+        bonus: bonusNonexp + expiring,
+        permanent: cash + bonusNonexp,
+        bonusNonexp: bonusNonexp,
+        expiring: expiring,
+        total: total
     };
 }
 
