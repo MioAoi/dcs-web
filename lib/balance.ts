@@ -211,13 +211,13 @@ export async function createDeposit(userId: number, diet: Diet, manualTimeStamp:
             dietName: diet.name,
             ledgerEntry: {
                 createdAt: {
-                    gte: new Date(diet.availFrom || 0),
-                    lt: new Date(diet.availTill || Infinity)
+                    gte: diet.availFrom ? new Date(diet.availFrom) : undefined,
+                    lt: diet.availTill ? new Date(diet.availTill) : undefined
                 }
             }
         }
     });
-    if (prevDepositCount >= (diet.stock || Infinity)) {
+    if (diet.stock && prevDepositCount >= diet.stock) {
         // 仅对该套餐的现金部分上账
         await prisma.$transaction(async (tx) => {
             await tx.ledger.create({
