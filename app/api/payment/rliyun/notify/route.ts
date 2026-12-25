@@ -53,7 +53,7 @@ export const POST = withStaff(async (request: Request) => {
             if (purpose === 'DEPOSIT') {
                 const diet = depositDiets.find((diet: { name: string; cash: number; bonus: number }) => diet.name === goodsName) || {};
             
-                await createDeposit(order.userId, diet, null);
+                await createDeposit(tx, order.userId, diet, null);
             } else {
                 await tx.coupon.create({
                     data: {

@@ -27,6 +27,6 @@ export const POST = withStaff(async (req: Request) => {
     if (existingDeposit) {
         return Response.json({ error: messages.e409_manualDeposit }, { status: 409 })
     }
-    await createDeposit(userId, DEPOSIT_DIETS.find(diet => diet.name === dietName)!, manualTimeStamp);
+    await createDeposit(prisma, userId, DEPOSIT_DIETS.find(diet => diet.name === dietName)!, manualTimeStamp);
     return Response.json({ success: true }, { status: 200 })
 });

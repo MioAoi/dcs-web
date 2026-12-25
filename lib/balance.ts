@@ -202,10 +202,10 @@ export async function deductBalance(
     return null; // if no deduction was needed
 }
 
-export async function createDeposit(userId: number, diet: Diet, manualTimeStamp: string | null){
+export async function createDeposit(tx: Tx, userId: number, diet: Diet, manualTimeStamp: string | null){
     // 对于限量的套餐，先检查对应时段的充值记录里是否已经用满
     // 如果用满，则超次的充值不赠点
-    const prevDepositCount = await prisma.deposit.count({
+    const prevDepositCount = await tx.deposit.count({
         where: {
             userId,
             dietName: diet.name,
@@ -219,70 +219,66 @@ export async function createDeposit(userId: number, diet: Diet, manualTimeStamp:
     });
     if (diet.stock && prevDepositCount >= diet.stock) {
         // 仅对该套餐的现金部分上账
-        await prisma.$transaction(async (tx) => {
-            await tx.ledger.create({
-                data: {
-                    userId,
-                    cashChange: diet.cash,
-                    bonusChange: 0,
-                    type: "DEPOSIT",
-                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
-                    deposit: {
-                        create: {
-                            userId,
-                            dietName: diet.name,
-                            manualTimeStamp: manualTimeStamp || new Date().toISOString()
-                        }
+        await tx.ledger.create({
+            data: {
+                userId,
+                cashChange: diet.cash,
+                bonusChange: 0,
+                type: "DEPOSIT",
+                note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                deposit: {
+                    create: {
+                        userId,
+                        dietName: diet.name,
+                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
                     }
                 }
-            });
+            }
         });
         return;
     }
-    await prisma.$transaction(async (tx) => {
-        if (diet.bonusExpires) {
-            await tx.ledger.create({
-                data: {
-                    userId,
-                    cashChange: diet.cash,
-                    bonusChange: 0,
-                    type: "DEPOSIT",
-                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
-                    deposit: {
-                        create: {
-                            userId,
-                            dietName: diet.name,
-                            manualTimeStamp: manualTimeStamp || new Date().toISOString()
-                        }
+    if (diet.bonusExpires) {
+        await tx.ledger.create({
+            data: {
+                userId,
+                cashChange: diet.cash,
+                bonusChange: 0,
+                type: "DEPOSIT",
+                note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                deposit: {
+                    create: {
+                        userId,
+                        dietName: diet.name,
+                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
                     }
                 }
-            });
-            await tx.bonusUnit.create({
-                data: {
-                    userId,
-                    origAmount: diet.bonus,
-                    remAmount: diet.bonus,
-                    expires: new Date(Date.now() + diet.bonusExpires)
-                }
-            });
-        } else {
-            await tx.ledger.create({
-                data: {
-                    userId,
-                    cashChange: diet.cash,
-                    bonusChange: diet.bonus,
-                    type: "DEPOSIT",
-                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
-                    deposit: {
-                        create: {
-                            userId,
-                            dietName: diet.name,
-                            manualTimeStamp: manualTimeStamp || new Date().toISOString()
-                        }
+            }
+        });
+        await tx.bonusUnit.create({
+            data: {
+                userId,
+                origAmount: diet.bonus,
+                remAmount: diet.bonus,
+                expires: new Date(Date.now() + diet.bonusExpires)
+            }
+        });
+    } else {
+        await tx.ledger.create({
+            data: {
+                userId,
+                cashChange: diet.cash,
+                bonusChange: diet.bonus,
+                type: "DEPOSIT",
+                note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                deposit: {
+                    create: {
+                        userId,
+                        dietName: diet.name,
+                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
                     }
                 }
-            });
-        }
-    });
+            }
+        });
+    }
     await updateBalanceCache(userId);
 }
