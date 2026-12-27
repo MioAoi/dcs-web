@@ -1,9 +1,8 @@
-import { withStaff } from "@/lib/auth";
 import { makeSign } from '@/lib/payment';
 import { completePayment } from '@/lib/payment';
 import { getHttpErrorResponse } from "@/lib/http-error";
 
-export const POST = withStaff(async (request: Request) => {
+export async function POST(request: Request) {
     const formData = await request.formData();
     const params: Record<string, string> = {};
     for (const [key, value] of formData.entries()) {
@@ -29,4 +28,4 @@ export const POST = withStaff(async (request: Request) => {
         return Response.json({ success: true });
     }
     return Response.json({ success: false }, { status: 400 });
-});
+}
