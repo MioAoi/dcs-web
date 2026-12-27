@@ -59,8 +59,8 @@ export default function SelfInfoEditPanel({ user }: { user: User }) {
             <div className="change-field bare">
                 <span className="old-label">当前昵称</span>
                 <span className="old-value info-value">{user.nickname}</span>
-                <label className="new-label info-label">新昵称</label>
-                <input id="nickname" type="text" className="new-value info-input-small short-input" defaultValue={user.nickname}/>
+                <label className="new-label ">新昵称</label>
+                <input id="nickname" type="text" className="new-value  short-input" defaultValue={user.nickname}/>
                 <button className="Button" type="button" onClick={async () => {
                     const newNickname = (document.getElementById("nickname") as HTMLInputElement).value;
                     await handleChange({ userId: user.id, nickname: newNickname });
@@ -74,8 +74,8 @@ export default function SelfInfoEditPanel({ user }: { user: User }) {
                     <span className="info-value">{user.qqid || "未绑定"}</span><br/>
                     <span className="info-value">{user.pendingQqid || "无"}</span>
                 </span>
-                <label className="new-label info-label">&#x3000;新QQ</label>
-                <input id="qqid" type="text" className="new-value info-input-small short-input" inputMode="numeric" autoComplete="one-time-code"/>
+                <label className="new-label ">&#x3000;新QQ</label>
+                <input id="qqid" type="text" className="new-value  short-input" inputMode="numeric" autoComplete="one-time-code"/>
                 <button className="Button" type="button" onClick={async () => {
                     const newQqid = (document.getElementById("qqid") as HTMLInputElement).value;
                     await handleQqChange({ userId: user.id, qqid: newQqid });
@@ -87,14 +87,14 @@ export default function SelfInfoEditPanel({ user }: { user: User }) {
         <div className="windowlike master-width">
             <div className="change-field">
                 <span className="old-label">当前密码</span>
-                <input id="oldPassword" type="password" className="old-value info-input-small short-input" autoComplete="current-password"/>
+                <input id="oldPassword" type="password" className="old-value  short-input" autoComplete="current-password"/>
                 <span className="new-label">
-                    <label className="info-label">&#x3000;新密码</label><br/>
-                    <label className="info-label">确认密码</label>
+                    <label className="">&#x3000;新密码</label><br/>
+                    <label className="">确认密码</label>
                 </span>
                 <span className="new-value">
-                    <input id="newPassword" type="password" className="info-input-small short-input" autoComplete="new-password"/><br/>
-                    <input id="confirmNewPassword" type="password" className="info-input-small short-input" autoComplete="confirm-password"/>
+                    <input id="newPassword" type="password" className=" short-input" autoComplete="new-password"/><br/>
+                    <input id="confirmNewPassword" type="password" className=" short-input" autoComplete="confirm-password"/>
                 </span>
                 <button className="Button" type="button" onClick={async () => {
                     const oldPassword = (document.getElementById("oldPassword") as HTMLInputElement).value;

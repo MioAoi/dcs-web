@@ -5,10 +5,6 @@ export async function POST(request: Request) {
     const { userId, dietName, bank } = await request.json();
     const diets = await getUserAvailDepositDiets(userId);
     const diet = diets.find((d: { name: string }) => d.name === dietName);
-    if (!diet) {
-        return new Response(JSON.stringify({ error: "Diet not found" }), { status: 404 });
-    }
-
     const result = await initiatePayment({
         userId,
         amount: diet.cash,

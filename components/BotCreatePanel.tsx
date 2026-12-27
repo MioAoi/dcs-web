@@ -15,8 +15,8 @@ export default function BotCreatePanel() {
     return (
         <div className="windowlike master-width leftwide">
             <div className="name">
-                <label className="info-label">名称</label><br/>
-                <input type="text" className="medium-input info-input" />
+                <label className="">名称</label><br/>
+                <input type="text" className="medium-input " />
             </div>
             <button className="buttonCreate" onClick={handleNewBot}>新建 Bot</button>
         </div>

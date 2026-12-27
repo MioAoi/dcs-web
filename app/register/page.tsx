@@ -71,7 +71,7 @@ export default function Register() {
             <h1>注册</h1>
 
             <form className="windowlike generic-vert-grid" onSubmit={handleSubmit}>
-                <div><label className="info-label">用户名</label><br/>
+                <div><label className="">用户名</label><br/>
                     <input
                         className="long-input info-input username"
                         type="text"
@@ -79,28 +79,28 @@ export default function Register() {
                         placeholder="/^(!?[1-9]\d{4,10})\w{3,}$/"
                         onChange={(e) => setUsername(e.target.value)}
                 /> </div>
-                <div><label className="info-label">显示名</label><br/>
+                <div><label className="">显示名</label><br/>
                     <input
                         className="long-input info-input"
                         type="text"
                         value={nickname}
                         onChange={(e) => setNickname(e.target.value)}
                 /></div>
-                <div><label className="info-label">密码</label><br/>
+                <div><label className="">密码</label><br/>
                     <input
                         className="long-input info-input"
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                 /></div>
-                <div><label className="info-label">再次输入密码</label><br/>
+                <div><label className="">再次输入密码</label><br/>
                     <input
                         className="long-input info-input"
                         type="password"
                         value={password2}
                         onChange={(e) => setPassword2(e.target.value)}
                 /></div>
-                <div><label className="info-label">验证码</label><br/>
+                <div><label className="">验证码</label><br/>
                     {captcha && <div style={{ justifyContent: "center", display: "flex" }}>
                         <img 
                             src={`data:image/svg+xml;utf8,${encodeURIComponent(captcha.svg)}`} 

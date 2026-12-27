@@ -34,16 +34,16 @@ export function GoodsCreate() {
         <div className="master-width windowlike leftverywide">
             <div className="generic-vert-grid">
                 <div className="rightwide">
-                    <label className="info-label">主键</label>
-                    <input className="info-input-small" style={{ width: '9rem', fontFamily: 'var(--font-code)' }} type="text" value={name} onChange={e => setName(e.target.value)} />
+                    <label className="">主键</label>
+                    <input  style={{ width: '9rem', fontFamily: 'var(--font-code)' }} type="text" value={name} onChange={e => setName(e.target.value)} />
                 </div>
                 <div className="rightwide">
-                    <label className="info-label">名称</label>
-                    <input className="info-input-small" style={{ width: '9rem' }} type="text" value={dispName} onChange={e => setDispName(e.target.value)} />
+                    <label className="">名称</label>
+                    <input  style={{ width: '9rem' }} type="text" value={dispName} onChange={e => setDispName(e.target.value)} />
                 </div>
                 <div className="rightwide">
-                    <label className="info-label">价格</label>
-                    <input className="info-input" style={{ width: '5rem' }} type="number" value={price} step="0.01" min="0" onChange={e => setPrice(Number(e.target.value))} />
+                    <label className="">价格</label>
+                    <input  style={{ width: '5rem' }} type="number" value={price} step="0.01" min="0" onChange={e => setPrice(Number(e.target.value))} />
                 </div>
             </div>
             <div>
@@ -95,12 +95,12 @@ export function GoodsInfo({ goods }: { goods: Goods }) {
             <div className="generic-vert-grid">
                 <span style={{ fontFamily: "var(--font-code)", color: "var(--color-status)" }}>{goods.name}</span>
                 <div>
-                    <label className="info-label">名称</label>&nbsp;
-                    <input className="info-input-small" style={{ width: '9rem' }} type="text" value={dispName} onChange={e => setDispName(e.target.value)} />
+                    <label className="">名称</label>&nbsp;
+                    <input  style={{ width: '9rem' }} type="text" value={dispName} onChange={e => setDispName(e.target.value)} />
                 </div>
                 <div>
-                    <label className="info-label">价格</label>&nbsp;
-                    <input className="info-input" style={{ width: '5rem' }} type="number" step="0.01" min="0" value={price} onChange={e => setPrice(Number(e.target.value))} />&nbsp;
+                    <label className="">价格</label>&nbsp;
+                    <input  style={{ width: '5rem' }} type="number" step="0.01" min="0" value={price} onChange={e => setPrice(Number(e.target.value))} />&nbsp;
                     <input
                         type="checkbox"
                         checked={avail}

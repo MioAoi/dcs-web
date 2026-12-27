@@ -47,7 +47,7 @@ export default function RoleEditPanel({ userId, userCurrentRole, chargeMultiplie
                 <div className="generic-vert-grid">
                 <div className="change-field">
                     <span className="old-label">当前倍率</span>
-                    <span className="new-label info-label">新倍率</span>
+                    <span className="new-label ">新倍率</span>
                     <span className="old-value"><span className="info-value">{initialChargeMultiplier}</span></span>
                     <input 
                         className="info-input-small multiplier-input"

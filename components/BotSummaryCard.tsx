@@ -74,7 +74,7 @@ export default function BotSummaryCard({ nickname, botKey, permissions, actionLi
         <div className="windowlike master-width">
             <span className="nickname">{nickname}</span>
             <div>
-                <span className="info-label">权限</span><br/>
+                <span className="">权限</span><br/>
                 {actionList.map(action => (
                     <span key={action}>
                         <input type="checkbox" id={action} defaultChecked={currentPermissions.includes(action)} onChange={(e) => {
@@ -90,7 +90,7 @@ export default function BotSummaryCard({ nickname, botKey, permissions, actionLi
                 ))}
             </div>
             <div>
-                <span className="info-label">明钥</span><br/>
+                <span className="">明钥</span><br/>
                 <span className="info-value text-token key">{botKey}</span>
             </div>
             <div className="tripartite" style={{ gridTemplateColumns: "2fr 2fr 1fr"}}>

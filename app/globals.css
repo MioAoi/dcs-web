@@ -96,10 +96,35 @@ button {
   font-family: inherit;
 }
 
-h1 { font-size: 2.0rem; }
-h2 { font-size: 1.6rem; }
-h3 { font-size: 1.25rem; }
-h4 { font-size: 1rem; }
+h1 { font-size: 2.0rem; font-weight: bold; }
+h2 { font-size: 1.6rem; font-weight: bold; }
+h3 { font-size: 1.25rem; font-weight: bold; }
+h4 { font-size: 1rem; font-weight: bold; }
+
+input {
+  color: var(--color-prime);
+}
+
+label, dt {
+  color: var(--graphite);
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+label input {
+  font-size: 1rem;
+}
+
+.text-token, .username, .temp-password {
+  overflow-wrap: anywhere;
+  font-weight: normal;
+  font-family: var(--font-code);
+}
+
+input.mono32 {
+  font-family: var(--font-code);
+  font-weight: normal;
+  width: 19.2rem;
+}
 
 button, .Button, .Button-inline {
   font-weight: bold;
@@ -200,9 +225,6 @@ textarea {
   color: var(--cnt-yellow);
   background: var(--cnt-orange);
 }
-
-.info-input       { color: var(--color-prime); font-size: 1.25rem; }
-.info-input-small { color: var(--color-prime); font-size: 1rem;    }
 
 .customer-count { font-weight: bold; color: var(--cnt-blue3); }
 .staff-count { font-weight: bold; color: var(--cnt-blue1); }
@@ -344,12 +366,6 @@ textarea {
   grid-template-columns: 1fr;
   grid-template-rows: repeat(auto-fit);
   gap: 0.5rem;
-}
-
-.text-token, .username, .temp-password {
-  overflow-wrap: anywhere;
-  font-weight: normal;
-  font-family: var(--font-code);
 }
 
 .avatar-selection {

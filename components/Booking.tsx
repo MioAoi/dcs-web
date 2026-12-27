@@ -49,14 +49,14 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     return (
         <div className="windowlike master-width">
             <h2>新建包机场事件</h2>
-            <label><span className="info-label">开始时间</span>
+            <label><span className="">开始时间</span>
                 <DatetimeSelect onChange={(value) => setStartTime(value.getTime())} />
             </label>
-            <label><span className="info-label">结束时间</span>
+            <label><span className="">结束时间</span>
                 <DatetimeSelect onChange={(value) => setEndTime(value.getTime())} />
             </label>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline", marginTop: "0.5rem" }}>
-                <label className="info-label">机台</label>
+                <label className="">机台</label>
                 <select className="info-input" value={console} onChange={(e) => setConsole(e.target.value)}>
                     <option value="">--请选择机台--</option>
                     {consoles.map((console) => (
@@ -67,7 +67,7 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
                 </select>
             </div>
             <div style={{ display: "grid", columnGap: "1rem", gridTemplateColumns: "1fr 3fr", alignItems: "baseline" }}>
-                <label className="info-label">用户名</label><input className="info-input username" type="text" value={usernames} onChange={(e) => setUsernames(e.target.value)} />
+                <label className="">用户名</label><input className=" username" type="text" value={usernames} onChange={(e) => setUsernames(e.target.value)} />
             </div>
             <p>多个用户以逗号分隔</p>
             <button onClick={handleSubmit}>提交</button>

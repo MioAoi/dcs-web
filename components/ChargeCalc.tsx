@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { formatMoneyFen } from "@/lib/money";
 import { calculateCharge } from "@/lib/pricingv2";
-import DatetimeInput from "@/components/DatetimeInput";
 import DatetimeSelect from "@/components/DatetimeSelect";
 import rater from "@/profiles/ratev2/normal";
 
@@ -15,20 +14,20 @@ export default function ChargeCalc() {
         price = calculateCharge(new Date(enterTime), new Date(leaveTime), rater);
     }
     
-    return (<>
-        <div className="windowlike master-width generic-vert-grid"><h2>输入时间</h2>
-            <label><span className="info-label">进店</span>
-            <DatetimeSelect defaultValue={enterTime} onChange={(value) => setEnterTime(value.getTime())} />
+    return (<div className="glasswindow master-width"><h2>价格计算器</h2>
+        <div>
+            <label><span className="">进店</span>
+                <DatetimeSelect defaultValue={enterTime} onChange={(value) => setEnterTime(value.getTime())} />
             </label>
-            <label><span className="info-label">离店</span>
-            <DatetimeSelect defaultValue={leaveTime} onChange={(value) => setLeaveTime(value.getTime())} />
+            <label><span className="">离店</span>
+                <DatetimeSelect defaultValue={leaveTime} onChange={(value) => setLeaveTime(value.getTime())} />
             </label>
+            <dl>
+                <dt>价格</dt>
+                <dd className="info-value">{price ? formatMoneyFen(price.total) : "未计算"}</dd>
+                <dt>明细</dt>
+                <dd>{price?.priceDetail || "未计算"}</dd>
+            </dl>
         </div>
-        <div className="windowlike master-width"><h2>结果</h2>
-            价格: <br/>
-            <span className="info-value">{price ? formatMoneyFen(price.total) : "未计算"}</span><br/>
-            价格明细: <br/>
-            <span style={{ whiteSpace: "pre-wrap" }}>{price ? price.priceDetail : "未计算"}</span>
-        </div>
-    </>)
+    </div>)
 }

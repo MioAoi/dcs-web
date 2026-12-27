@@ -28,10 +28,10 @@ export default function QqVerifyForm() {
 
     return (
         <div className="windowlike">
-            <label className="info-label" htmlFor="pendingQqid">待绑QQ号：</label><br/>
-            <input className="info-input short-input" onChange={(e) => setPendingQqid(e.target.value)} value={pendingQqid} /><br/>
+            <label className="" htmlFor="pendingQqid">待绑QQ号：</label><br/>
+            <input className=" short-input" onChange={(e) => setPendingQqid(e.target.value)} value={pendingQqid} /><br/>
             
-            <label className="info-label" htmlFor="token">验证码：</label><br/>
+            <label className="" htmlFor="token">验证码：</label><br/>
             <textarea className="info-input-small" onChange={(e) => setToken(e.target.value)} value={token}></textarea><br/>
             
             <div className="Button primary" onClick={handleSubmit}>提交</div>

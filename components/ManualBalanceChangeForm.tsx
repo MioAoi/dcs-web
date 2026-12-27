@@ -73,7 +73,7 @@ export default function ManualBalanceChangeForm({
             <h2>手动余额变动</h2><div className="generic-vert-grid">
                 <div className="bipartite">
                     <span>
-                        <label className="info-label">金额：</label>
+                        <label className="">金额：</label>
                         <input
                             type="string"
                             value={balanceDelta}

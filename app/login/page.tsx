@@ -57,21 +57,21 @@ export default function Login() {
             <div className="invwindow master-width"><img src="/images/logo.svg" alt="DCStream logo" /></div>
             <h1>登录</h1>
             <form className="windowlike generic-vert-grid" onSubmit={handleSubmit}>
-                <div><label className="info-label">用户名</label><br/>
+                <div><label className="">用户名</label><br/>
                 <input
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         className="long-input info-input username"
                 /><br/></div>
-                <div><label className="info-label">密码</label><br/>
+                <div><label className="">密码</label><br/>
                 <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="long-input info-input"
                 /></div>
-                <div><label className="info-label">验证码</label><br/>
+                <div><label className="">验证码</label><br/>
                     {captcha && <div style={{ justifyContent: "center", display: "flex" }}>
                         <img 
                             src={`data:image/svg+xml;utf8,${encodeURIComponent(captcha.svg)}`} 
