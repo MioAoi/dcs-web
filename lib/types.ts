@@ -4,6 +4,7 @@ export type DepositDiet = {
     availTill: string | null;
     cash: number;
     bonus: number;
-    remaining: number | null;
     bonusExpires?: number;
+    stock: number | null;
+    remaining?: number | null;
 };

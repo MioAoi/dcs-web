@@ -5,7 +5,9 @@ const responses: Record<DomainErrorCode, { status: number; message: string }> = 
     'user_nf': { status: 404, message: messages.e400_user },
     'admission_balance': { status: 400, message: messages.e402_enter },
     'already_invenue': { status: 400, message: messages.e400_alreadyInVenue },
-
+    'order_nf' : { status: 404, message: messages.e404_order },
+    'order_already_paid': { status: 400, message: messages.e400_orderAlreadyPaid },
+    'deposit_diet_nf': { status: 404, message: messages.e404_depositDiet },
 };
 
 export function getHttpErrorResponse(error: DomainError) {

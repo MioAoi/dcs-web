@@ -28,6 +28,8 @@ export const messages = {
         "用户信息错误",
     e400_captcha:
         "验证码错误或已过期",
+    e400_orderAlreadyPaid:
+        "订单已完成",
     e400:
         "请求参数错误",
 
@@ -62,6 +64,8 @@ export const messages = {
         "对应id的用户不存在",
     e404_username:
         "对应用户名的用户不存在",
+    e404_order:
+        "订单不存在",
 
     e409_regUsername: 
         "用户名已存在",

@@ -2,16 +2,7 @@ import { prisma } from "@/lib/prisma";
 import type { Tx } from "@/lib/prisma";
 import { LedgerEntryType } from "@/generated/prisma/enums";
 import { messages } from "@/lib/messages";
-
-interface Diet {
-    name: string;
-    availFrom: string | null;
-    availTill: string | null;
-    cash: number;
-    bonus: number;
-    bonusExpires?: number;
-    stock: number | null;
-}
+import type { DepositDiet as Diet } from "@/lib/types";
 
 export async function changeBalance(userId: number, cashDelta: number, bonusDelta: number, note: string):
 Promise<Response | undefined> {
@@ -191,7 +182,11 @@ export async function deductBalance(
     return null; // if no deduction was needed
 }
 
-export async function createDeposit(tx: Tx, userId: number, diet: Diet, manualTimeStamp: string | null){
+export async function createDeposit(tx: Tx, {userId, diet, manualTimeStamp}: {
+    userId: number,
+    diet: Diet,
+    manualTimeStamp?: string,
+}){
     // 对于限量的套餐，先检查对应时段的充值记录里是否已经用满
     // 如果用满，则超次的充值不赠点
     const prevDepositCount = await tx.deposit.count({
@@ -219,7 +214,7 @@ export async function createDeposit(tx: Tx, userId: number, diet: Diet, manualTi
                     create: {
                         userId,
                         dietName: diet.name,
-                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
+                        manualTimeStamp,
                     }
                 }
             }
@@ -238,7 +233,7 @@ export async function createDeposit(tx: Tx, userId: number, diet: Diet, manualTi
                     create: {
                         userId,
                         dietName: diet.name,
-                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
+                        manualTimeStamp,
                     }
                 }
             }
@@ -263,7 +258,7 @@ export async function createDeposit(tx: Tx, userId: number, diet: Diet, manualTi
                     create: {
                         userId,
                         dietName: diet.name,
-                        manualTimeStamp: manualTimeStamp || new Date().toISOString()
+                        manualTimeStamp,
                     }
                 }
             }

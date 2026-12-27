@@ -18,8 +18,8 @@ export async function POST(request: Request) {
         returnUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard`,
     });
     if (result.success) {
-        return Response.json({ orderNo: result.orderNo });
+        return Response.json({ success: true, orderNo: result.orderNo });
     } else {
-        return Response.json({ error: "内部错误" }, { status: 500 });
+        return Response.json({ success: false, error: "内部错误" }, { status: 500 });
     }
 }

@@ -1,9 +1,9 @@
-"use client";
-import { formatMoneyFen } from "@/lib/money"
-import { useState } from "react";
-import { formatTimeMagnitude } from "@/lib/datetime"
-import { useRouter } from "next/navigation";
-import DatetimeSelect from "@/components/DatetimeSelect";
+'use client';
+import { formatMoneyFen } from '@/lib/money';
+import { useState } from 'react';
+import { formatTimeMagnitude } from '@/lib/datetime';
+import { useRouter } from 'next/navigation';
+import DatetimeSelect from '@/components/DatetimeSelect';
 import { type DepositDiet } from '@/lib/types';
 
 export function DepositDietSelect({ diets, now, onChange }: { 
@@ -94,7 +94,7 @@ export function UserDepositPanel({ userId, diets }: {
 
     const router = useRouter();
     async function handlePayment(dietName: string, bank: string) {
-        const res = await (await fetch("/api/orderDeposit", {
+        const response =await fetch("/api/orderDeposit", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -105,12 +105,14 @@ export function UserDepositPanel({ userId, diets }: {
                 bank,
                 returnUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard`
             })
-        })).json();
-        if (res.success) {
+        });
+        if (response.ok) {
+            const { orderNo } = await response.json();
             setMessage("订单创建成功……");
-            router.push(`/pay?order=${res.orderNo}`);
-        } else
-            setError(res.error);
+            router.push(`/pay?order=${orderNo}`);
+        } else {
+            setError("内部错误");
+        }
     }
 
     return (

@@ -1,8 +1,13 @@
-
+import { DomainError } from "@/lib/errors";
 import type { PaymentPurpose, PaymentStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
-import { randomBytes } from "@/lib/base260";
+import { bytesToBase260, randomBytes } from "@/lib/base260";
 import crypto from "crypto";
+import { createDeposit, updateBalanceCache } from "./balance";
+import fs from 'fs';
+import path from 'path';
+
+const depositDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "deposit_diets.json"), "utf-8"));
 
 export function makeSign(
     params: Record<string, string>
@@ -100,4 +105,47 @@ export async function initiatePayment({ userId, amount, purpose, bank, goodsName
         return { success: true, orderNo };
     }
     return { success: false };
+}
+
+export async function completePayment(orderNo: string) {
+    const order = await prisma.paymentOrder.findUnique({
+        where: {
+            orderNo: orderNo
+        }
+    });
+    if (!order)
+        throw new DomainError('order_nf');
+    if (order.status === 'PAID')
+        throw new DomainError('order_already_paid');
+    const { purpose, goodsName } = order;
+    await prisma.$transaction(async (tx) => {
+        await tx.paymentOrder.update({
+            where: {
+                orderNo: orderNo
+            },
+            data: {
+                status: 'PAID',
+                paidAt: new Date()
+            }
+        });
+        if (purpose === 'DEPOSIT') {
+            const diet = depositDiets.find((diet: { name: string; cash: number; bonus: number }) => diet.name === goodsName);
+            if (!diet)
+                throw new DomainError('deposit_diet_nf');
+            await createDeposit(tx, {
+                userId: order.userId,
+                diet,
+            });
+        } else {
+            await tx.coupon.create({
+                data: {
+                    userId: order.userId,
+                    goodsName: goodsName,
+                    token: bytesToBase260(crypto.randomBytes(16)),
+                    amount: order.amount,
+                }
+            });
+        }
+        await updateBalanceCache(order.userId);
+    }); 
 }

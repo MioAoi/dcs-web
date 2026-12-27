@@ -1,14 +1,7 @@
-import { prisma } from "@/lib/prisma";
 import { withStaff } from "@/lib/auth";
-import fs from "fs";
-import { bytesToBase260 } from "@/lib/base260";
-import crypto from "crypto";
-import { updateBalanceCache } from "@/lib/balance";
-import path from "path";
 import { makeSign } from '@/lib/payment';
-import { createDeposit } from "@/lib/balance";
-
-const depositDiets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "deposit_diets.json"), "utf-8"));
+import { completePayment } from '@/lib/payment';
+import { getHttpErrorResponse } from "@/lib/http-error";
 
 export const POST = withStaff(async (request: Request) => {
     const formData = await request.formData();
@@ -23,49 +16,16 @@ export const POST = withStaff(async (request: Request) => {
     const out_trade_no = (formData.get("out_trade_no") as string);
     
     if (trade_status === "TRADE_SUCCESS") {
-        const order = await prisma.paymentOrder.findUnique({
-            where: {
-                orderNo: out_trade_no
-            }
-        });
-        if (!order) {
-            return Response.json({ success: false }, { status: 404 });
-        }
-        if (order.status === 'PAID') {
-            return Response.json({ success: false }, { status: 400 });
-        }
         const notifySignature = formData.get("sign") as string;
         const expectedSignature = makeSign(params);
-        if (notifySignature !== expectedSignature) {
+        if (notifySignature !== expectedSignature)
             return Response.json({ success: false }, { status: 401 });
+        try {
+            await completePayment(out_trade_no);
+        } catch (error: any) {
+            const { status, message } = getHttpErrorResponse(error);
+            return Response.json({ success: false, error: message }, { status });
         }
-        const { purpose, goodsName } = order;
-        await prisma.$transaction(async (tx) => {
-            await tx.paymentOrder.update({
-                where: {
-                    orderNo: out_trade_no
-                },
-                data: {
-                    status: 'PAID',
-                    paidAt: new Date()
-                }
-            });
-            if (purpose === 'DEPOSIT') {
-                const diet = depositDiets.find((diet: { name: string; cash: number; bonus: number }) => diet.name === goodsName) || {};
-            
-                await createDeposit(tx, order.userId, diet, null);
-            } else {
-                await tx.coupon.create({
-                    data: {
-                        userId: order.userId,
-                        goodsName: goodsName,
-                        token: bytesToBase260(crypto.randomBytes(16)),
-                        amount: order.amount,
-                    }
-                });
-            }
-        });
-        await updateBalanceCache(order.userId);
         return Response.json({ success: true });
     }
     return Response.json({ success: false }, { status: 400 });
