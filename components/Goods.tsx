@@ -148,13 +148,13 @@ export function GoodsInfo({ goods, userCashBalance }: {
         }
     }
 
-    return (<div className="glasswindow master-width" style={{ display: 'grid', gap: '0.5rem', gridTemplateColumns: '4rem 9.5rem 4.5rem 4.5rem' }}>
+    return (<div className="glasswindow master-width" style={{ display: 'grid', gap: '0.5rem', gridTemplateColumns: '4rem 9.5rem 2rem 3.3rem 3.2rem' }}>
         <img src={`/picture/${goods.picture}`} alt={goods.desc} style={{ gridRow: '1 / span 2', gridColumn: '1', width: '100%', height: 'auto', alignSelf: 'center' }} />
         <dl style={{ gridRow: '1', gridColumn: '2' }}>
             <dt>名称</dt>
             <dd>{goods.desc}</dd>
         </dl>
-        <dl style={{ gridRow: '2', gridColumn: '2' }}>
+        <dl style={{ gridRow: '1', gridColumn: '4' }}>
             <dt>价格</dt>
             <dd>{formatMoneyFen(goods.price)}</dd>
         </dl>
@@ -162,14 +162,20 @@ export function GoodsInfo({ goods, userCashBalance }: {
             <dt>库存</dt>
             {goods.stock >= 5 ? <dd>有</dd> : <dd className="money-owe">或无</dd>}
         </dl>
-        <label style={{ gridRow: '1', gridColumn: '4' }}>购买数量<br/>
+        <label style={{ gridRow: '1', gridColumn: '5' }}>购买数量<br/>
             <input type="number" step="1" min="1" value={amount} style={{ width: '100%' }} onChange={e => setAmount(Number(e.target.value))} />
         </label>
-        <div className={'feedback ' + (error ? 'error' : 'success')} style={{ gridRow: '3', gridColumn: '2 / span 3' }}>
+        <div className={'feedback ' + (error ? 'error' : 'success')} style={{ gridRow: '2', gridColumn: '2' }}>
             {error || message}
         </div>
-        <button className="primary" style={{ gridRow: '2', gridColumn: '3 / span 2' }} onClick={purchaseGoods}>
-            购买
-        </button>
+        { userCashBalance >= goods.price * amount ?
+            <button className="primary" style={{ gridRow: '2', gridColumn: '3 / span 3' }} onClick={purchaseGoods}>
+                购买
+            </button>
+        :
+            <button className="disabled" style={{ gridRow: '2', gridColumn: '3 / span 3' }}>
+                购买
+            </button>
+        }
     </div>)
 }

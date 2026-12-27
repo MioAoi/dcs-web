@@ -10,7 +10,13 @@ import { prisma } from "@/lib/prisma";
 export default async function ShopPage() {
     const user = await requireUserOrRedirect();
     const balance = await getBalance(user.id);
-    const allGoods = await prisma.goods.findMany();
+    const allGoods = await prisma.goods.findMany({
+        where: {
+            stock: {
+                gt: 0
+            }
+        }
+    });
     return (
         <main>
         <PlayerNavigation buttonLogout={true} />
