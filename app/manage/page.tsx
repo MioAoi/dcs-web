@@ -17,7 +17,7 @@ export default async function PresentUsersPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={true} />
-            <h2>在店用户</h2>
+            <h1>在店用户</h1>
             {inVenueUsers.map(async ({ user, visit, booking }) => (
                 <PresentUser
                     key={user.id}

@@ -8,7 +8,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
     const errorPage = (
         <main>
             <PlayerNavigation buttonLogout={false} />
-            <h2>支付页面</h2>
+            <h1>支付页面</h1>
             <div className="master-width windowlike">
                 <p>可能的错误原因：</p>
                 <ul>
@@ -34,7 +34,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
         return (
             <main>
                 <PlayerNavigation buttonLogout={false} />
-                <h2>支付页面</h2>
+                <h1>支付页面</h1>
                 <div className="master-width windowlike">
                     订单号：<br/>
                     <span className="info-value text-token">{order}</span>
@@ -48,7 +48,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
     return (
         <main>
             <PlayerNavigation buttonLogout={false} />
-            <h2>支付页面</h2>
+            <h1>支付页面</h1>
             <div className="master-width windowlike">
                 订单号：<br/>
                 <span className="info-value text-token">{order}</span>
@@ -56,7 +56,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
             <div className="master-width windowlike">
                 有时收款服务会收取数分钱的手续费，请一定确认
 
-                <h3>实际需付金额</h3>
+                <h2>实际需付金额</h2>
                 <div className="info-value" style={{ fontSize: "2rem", textAlign: "center" }}>
                     &#xa5;{paymentOrder.amountWcms}
                 </div>

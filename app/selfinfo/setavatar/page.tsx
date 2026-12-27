@@ -13,7 +13,7 @@ export default async function SetAvatarPage() {
             <PlayerNavigation  buttonLogout={false} />
             
             <div className="master-width invwindow bipartite">
-                <h2>设置头像</h2>
+                <h1>设置头像</h1>
                 <div>
                     当前头像：
                     <img className="avatar inline" src={`/avatar/${user.id}`} alt={user.nickname} />

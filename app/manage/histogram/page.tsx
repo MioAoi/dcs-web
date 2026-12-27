@@ -3,9 +3,9 @@ export default function HistogramPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>本日</h2>
+            <h1>本日</h1>
             <DayVisitHistogram />
-            <h2>本周</h2>
+            <h1>本周</h1>
             <WeekVisitHistogram />
         </main>
     );

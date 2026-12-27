@@ -23,7 +23,7 @@ export default async function UserVisitsPage({
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>来店记录 <UserOneline user={user} clickable={true} /></h2>
+            <h1>来店记录 <UserOneline user={user} clickable={true} /></h1>
             <div className="windowlike master-width generic-vert-grid">
                 <p>只显示最近 15 条</p>
                 <div className="visitListing table-header">

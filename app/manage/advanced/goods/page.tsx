@@ -7,7 +7,7 @@ export default function GoodsManagePage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false}/>
-            <h2>商品管理</h2>
+            <h1>商品管理</h1>
             <GoodsCreate />
             {currentGoods.map(goods => (
                 <GoodsInfo key={goods.name} goods={goods} />

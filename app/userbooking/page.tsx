@@ -30,7 +30,7 @@ export default async function BookingPage() {
     return (
         <main>
             <PlayerNavigation buttonLogout={false} />
-            <h2>包机场一览</h2>
+            <h1>包机场一览</h1>
             <div className="windowlike master-width">
                 <p>此页面只显示预告，预约请直接联系工作人员。</p>
             </div>

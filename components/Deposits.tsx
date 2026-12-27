@@ -65,7 +65,7 @@ export function ManualDepositPanel({ userId, diets }: {
         }
     }
 
-    return (<div className="glasswindow master-width"> <h3>手动定额充值</h3>
+    return (<div className="glasswindow master-width"> <h2>手动定额充值</h2>
         <DepositDietSelect diets={diets} now={now} onChange={(dietName) => setDietByName(dietName)} />
         <label>到账时间戳<br />
             <DatetimeSelect defaultValue={timestamp.getTime()} onChange={(value) => SetTimestamp(value)} />
@@ -116,7 +116,7 @@ export function UserDepositPanel({ userId, diets }: {
     }
 
     return (
-        <div className="glasswindow master-width"> <h3>充值套餐</h3>
+        <div className="glasswindow master-width"> <h2>充值套餐</h2>
             <DepositDietSelect diets={diets} now={now} onChange={(dietName) => setDietByName(dietName)} />
             <div className={"feedback " + (error ? "error" : "success")}>
                 <p>{error || message}</p>

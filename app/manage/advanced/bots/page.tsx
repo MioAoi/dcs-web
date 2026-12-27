@@ -9,7 +9,7 @@ export default async function BotsPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false}/>
-            <h2>Bot 管理</h2>
+            <h1>Bot 管理</h1>
             <BotCreatePanel />
             {bots.sort((a, b) => a.nickname.localeCompare(b.nickname)).map(bot => (
                 <BotSummaryCard key={bot.key} nickname={bot.nickname} botKey={bot.key} permissions={bot.permissions} actionList={actionList} />

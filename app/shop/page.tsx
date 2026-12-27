@@ -13,7 +13,7 @@ export default async function ShopPage() {
         <main>
         <PlayerNavigation buttonLogout={true} />
         <div className="master-width invwindow bipartite">
-            <h2>商城</h2>
+            <h1>商城</h1>
             <NavigateButton href="/shop/bought" buttonText="查看已购买" buttonColor="action1"/>
 
         </div>

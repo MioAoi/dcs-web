@@ -5,7 +5,7 @@ export default function QqBindVerifyPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>QQ绑定验证</h2>
+            <h1>QQ绑定验证</h1>
             <QqVerifyForm />
         </main>
     );

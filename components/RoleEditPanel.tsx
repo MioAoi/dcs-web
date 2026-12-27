@@ -43,7 +43,7 @@ export default function RoleEditPanel({ userId, userCurrentRole, chargeMultiplie
 
     return (
         <div className="windowlike master-width">
-            <h3>权限编辑</h3>
+            <h2>权限编辑</h2>
                 <div className="generic-vert-grid">
                 <div className="change-field">
                     <span className="old-label">当前倍率</span>

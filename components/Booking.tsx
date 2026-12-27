@@ -48,7 +48,7 @@ export function BookingCreatePanel({ consoles }: { consoles: { name: string, des
     
     return (
         <div className="windowlike master-width">
-            <h3>新建包机场事件</h3>
+            <h2>新建包机场事件</h2>
             <label><span className="info-label">开始时间</span>
                 <DatetimeSelect onChange={(value) => setStartTime(value.getTime())} />
             </label>
@@ -100,7 +100,7 @@ export function BookingSummaryCard({ booking, users, consoleDesc }: { booking: B
     const [error, setError] = useState(""); 
     return (
         <div className="windowlike master-width">
-            <h5>{consoleDesc} {users.length}人</h5>
+            <h3>{consoleDesc} {users.length}人</h3>
             <div style={{ display: "grid", rowGap: "0rem", margin: "0" }}>
                 {users.map((user) => {
                     return (

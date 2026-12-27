@@ -27,7 +27,7 @@ export default async function OutstandingUsersPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>欠费用户</h2>
+            <h1>欠费用户</h1>
             {userDigests.map((userDigest) => (
                 <OutstandingUserCard key={userDigest.id} user={userDigest} />
             ))}

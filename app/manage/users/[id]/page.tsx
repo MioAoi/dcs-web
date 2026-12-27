@@ -30,7 +30,7 @@ export default async function CurrentUserPage({
     if (!currentUser || (currentUser.role !== "ADMIN" && user.role === "ADMIN")) {
         return (
             <main>
-            <h2>用户信息</h2>
+            <h1>用户信息</h1>
             <UserOneline user={user} /><br/>
             <p>您没有权限查看或操作该用户。</p>
             </main>

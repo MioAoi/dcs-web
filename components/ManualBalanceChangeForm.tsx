@@ -70,7 +70,7 @@ export default function ManualBalanceChangeForm({
 
     return (
         <div className="windowlike master-width">
-            <h3>手动余额变动</h3><div className="generic-vert-grid">
+            <h2>手动余额变动</h2><div className="generic-vert-grid">
                 <div className="bipartite">
                     <span>
                         <label className="info-label">金额：</label>

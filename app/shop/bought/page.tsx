@@ -15,7 +15,7 @@ export default async function BoughtPage() {
     return (
         <main>
             <PlayerNavigation buttonLogout={false} />
-            <h2>已购买</h2>
+            <h1>已购买</h1>
             <div className="master-width invwindow">
                 <p>只显示最近5件</p>
             </div>

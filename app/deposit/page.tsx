@@ -12,7 +12,7 @@ export default async function DepositPage() {
         return (
             <main>
                 <PlayerNavigation  buttonLogout={false} />
-                <h2>充值</h2>
+                <h1>充值</h1>
                 <p>站内充值当前不可用。</p>
             </main>
         );
@@ -21,7 +21,7 @@ export default async function DepositPage() {
     return (
         <main>
             <PlayerNavigation  buttonLogout={false} />
-            <h2>充值</h2>
+            <h1>充值</h1>
             <div className="windowlike master-width">
                 <p>有时部分套餐的赠点有有效期，过期时自动扣除。</p>
                 <p>有限次数的套餐，若超出次数，则只计现金部分，不含赠点。</p>

@@ -27,7 +27,7 @@ export default async function UserPricingSummary({ userId }: { userId: number })
     const userPassMultiplier = await getUserPassMultiplier(userId);
     return (
         <div className="windowlike master-width">
-            <h5>当前总费率 <span className="info-value large">{formatMoneyFen(segmentRate * 60 * (user.chargeMultiplier ?? 1) * userPassMultiplier)}</span> 每时</h5>
+            <h3>当前总费率 <span className="info-value large">{formatMoneyFen(segmentRate * 60 * (user.chargeMultiplier ?? 1) * userPassMultiplier)}</span> 每时</h3>
             <div className="nulldive bipartite">
                 <ul>
                     <li className={`${user.chargeMultiplier == 0 ? "strikeout" : ""}`}>时段基率 <span className={`info-value`}>{formatMoneyFen(segmentRate * 60)}</span> 每时</li>

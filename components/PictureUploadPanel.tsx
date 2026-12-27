@@ -27,7 +27,7 @@ export default function PictureUploadPanel() {
     }
     return (
         <div className="windowlike master-width">
-            <h3>上传图片</h3>
+            <h2>上传图片</h2>
             <label>
                 选择图片<br/>
                 <input

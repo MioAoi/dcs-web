@@ -3,9 +3,9 @@ import DatetimeSelect from '@/components/DatetimeSelect';
 export default function Home() {
     return (
         <main>
-            <h2>主题展示</h2>
+            <h1>主题展示</h1>
             <div className="master-width windowlike">
-                <h3>窗口标题</h3>
+                <h2>窗口标题</h2>
                 <p>这个谱其实很牛逼，牛逼就牛逼在所有手感诡异的地方都是故意写得诡异的。</p>
                 <p>为什么要这样写？</p>
                 <p>因为蓝原椿是一个态度冷淡、有些S属性的乖僻女。但这里是直流会馆，所以所有的配色其实还是以千夏为印象的。</p>

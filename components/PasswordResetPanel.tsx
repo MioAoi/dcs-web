@@ -23,7 +23,7 @@ export default function PasswordResetPanel() {
         }
     }
     return (<div className="windowlike master-width">
-        <h3>重置密码</h3>
+        <h2>重置密码</h2>
         <input type="text" placeholder="用户名" id="username" className="info-input username" style={{ width: "100%" }} />
         <button onClick={() => resetPassword((document.getElementById("username") as HTMLInputElement).value)}>重置</button>
         {error ? <p className="error">{error}</p> : tempPassword ? <p><span className="success">重置成功</span><span className="info-label"> 临时密码: </span><span className="temp-password info-value">{tempPassword}</span></p> : <p>&#x3000;</p>}

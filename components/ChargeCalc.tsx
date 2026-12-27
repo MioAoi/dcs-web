@@ -16,7 +16,7 @@ export default function ChargeCalc() {
     }
     
     return (<>
-        <div className="windowlike master-width generic-vert-grid"><h3>输入时间</h3>
+        <div className="windowlike master-width generic-vert-grid"><h2>输入时间</h2>
             <label><span className="info-label">进店</span>
             <DatetimeSelect defaultValue={enterTime} onChange={(value) => setEnterTime(value.getTime())} />
             </label>
@@ -24,7 +24,7 @@ export default function ChargeCalc() {
             <DatetimeSelect defaultValue={leaveTime} onChange={(value) => setLeaveTime(value.getTime())} />
             </label>
         </div>
-        <div className="windowlike master-width"><h3>结果</h3>
+        <div className="windowlike master-width"><h2>结果</h2>
             价格: <br/>
             <span className="info-value">{price ? formatMoneyFen(price.total) : "未计算"}</span><br/>
             价格明细: <br/>

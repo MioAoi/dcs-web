@@ -22,9 +22,9 @@ export default async function BookingPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>包机场管理</h2>
+            <h1>包机场管理</h1>
             <BookingCreatePanel consoles={consoles} />
-            <h3>当前包机场事件</h3>
+            <h2>当前包机场事件</h2>
             {bookings.map((booking) => (
                 <BookingSummaryCard key={booking.id} booking={booking} users={booking.users.map(u => u.user)} consoleDesc={consoles.find(c => c.name === booking.console)?.desc || ""} />
             ))}

@@ -13,7 +13,7 @@ export default async function PresentUsersBriefPage() {
     return (
         <main>
             <PlayerNavigation  buttonLogout={false} />
-            <h2>在店用户</h2>
+            <h1>在店用户</h1>
             {inVenueUsers.map(({ user, visit, booking }) => (
                 <PresentUser
                     key={user.id}

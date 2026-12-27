@@ -119,12 +119,12 @@ export default async function Dashboard() {
             </div>
             <div className="master-width windowlike">
                 {comingBookings.map((booking, index) => (<div className="nulldiv" key={index}>
-                    <h5>
+                    <h3>
                         【包】{consoles.find(c => c.name === booking.console)?.desc || ""} {booking.users.length} 人
-                    </h5>
+                    </h3>
                     <span className="info-value">{formatFLTToMinutes(booking.startTime.getTime(), false)} 至 {formatRelativeFLTToMinutes(booking.endTime.getTime(), booking.startTime.getTime())}</span>
                 </div>))}
-                {comingBookings.length === 0 && <h5>24h 内无包机场</h5>}
+                {comingBookings.length === 0 && <h3>24h 内无包机场</h3>}
             </div>
         </main>
     );

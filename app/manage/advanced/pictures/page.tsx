@@ -9,7 +9,7 @@ export default async function PicturesPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false}/>
-            <h2>图片管理</h2>
+            <h1>图片管理</h1>
             <PictureUploadPanel />
             <ul>
                 {pictures.map(picture => (

@@ -9,7 +9,7 @@ export default function AboutPage() {
     return (
         <main>
             <PlayerNavigation buttonLogout={false}  />
-            <h2>关于我们</h2>
+            <h1>关于我们</h1>
             <div className="windowlike master-width">
                 {explicitStaffList.map((staff: { name: string, job: string }, index: number) => (<div key={index}>
                     <span className="nickname">{staff.name}</span><span className="info-value"> / {staff.job}</span>

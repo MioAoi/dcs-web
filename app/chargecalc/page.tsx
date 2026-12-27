@@ -7,7 +7,7 @@ export default async function ChargeCalcPage() {
     return (
         <main>
             <ManageNavigation buttonLogout={false} />
-            <h2>价格计算器</h2>
+            <h1>价格计算器</h1>
             <ChargeCalc />
         </main>
     )
