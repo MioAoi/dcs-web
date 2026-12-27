@@ -8,3 +8,11 @@ export type DepositDiet = {
     stock: number | null;
     remaining?: number | null;
 };
+
+export type Goods = {
+    id: number;
+    desc: string;
+    picture: string;
+    price: number;
+    stock: number;
+};

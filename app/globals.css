@@ -111,9 +111,19 @@ label, dt {
   font-size: 0.8rem;
 }
 label input {
+  font-weight: normal;
   font-size: 1rem;
 }
+dd {
+  color: var(--cnt-blue2);
+  font-weight: bold;
+}
 
+.name {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
 .text-token, .username, .temp-password {
   overflow-wrap: anywhere;
   font-weight: normal;

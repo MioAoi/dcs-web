@@ -189,7 +189,7 @@ model BookingUser {
 model Purchase {
   id Int @id @default(autoincrement())
   userId Int
-  goodsName String
+  goodsId Int?
   amount Int
   ledgerEntry Ledger?
   user User @relation(fields: [userId], references: [id])
@@ -235,4 +235,12 @@ model BonusUnit {
   createdAt DateTime @default(now())
   expires DateTime
   deposit Deposit?
+}
+
+model Goods {
+  id Int @id @default(autoincrement())
+  desc String
+  price Int
+  picture String
+  stock Int
 }
