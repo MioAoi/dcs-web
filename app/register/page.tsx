@@ -76,7 +76,7 @@ export default function Register() {
                         className="long-input info-input username"
                         type="text"
                         value={username}
-                        placeholder="/^(!?[1-9]\d{4,10})\w{3,}$/"
+                        placeholder="/^(!?[1-9]\d{4,10})\w{3,15}$/"
                         onChange={(e) => setUsername(e.target.value)}
                 /> </div>
                 <div><label className="">显示名</label><br/>

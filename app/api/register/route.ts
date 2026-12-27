@@ -63,7 +63,7 @@ function validateUsername(username: string): boolean {
     if (typeof username !== "string") {
         return false;
     }
-    const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+    const usernameRegex = /^[a-zA-Z0-9_]{3,15}$/;
     const qqidRegex = /^[1-9][0-9]{4,10}$/;
     return usernameRegex.test(username) && !qqidRegex.test(username);
 }

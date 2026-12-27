@@ -55,9 +55,9 @@ export async function computeBalance(db: Tx, userId: number, at = new Date) {
     };
 }
 
-export async function updateBalanceCache(userId: number) {
-    const { cash, bonusNonexp, expiring, total } = await computeBalance(prisma, userId);
-    const soonestExpiring = await prisma.bonusUnit.findFirst({
+export async function updateBalanceCache(userId: number, db: Tx = prisma) {
+    const { cash, bonusNonexp, expiring, total } = await computeBalance(db, userId);
+    const soonestExpiring = await db.bonusUnit.findFirst({
         where: {
             userId: userId,
             expires: { gt: new Date() },
@@ -67,7 +67,7 @@ export async function updateBalanceCache(userId: number) {
             expires: 'asc'
         }
     });
-    await prisma.user.update({
+    await db.user.update({
         where: { id: userId },
         data: {
             cashBalance: cash,
@@ -219,50 +219,50 @@ export async function createDeposit(tx: Tx, {userId, diet, manualTimeStamp}: {
                 }
             }
         });
-        return;
-    }
-    if (diet.bonusExpires) {
-        await tx.ledger.create({
-            data: {
-                userId,
-                cashChange: diet.cash,
-                bonusChange: 0,
-                type: "DEPOSIT",
-                note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
-                deposit: {
-                    create: {
-                        userId,
-                        dietName: diet.name,
-                        manualTimeStamp,
-                    }
-                }
-            }
-        });
-        await tx.bonusUnit.create({
-            data: {
-                userId,
-                origAmount: diet.bonus,
-                remAmount: diet.bonus,
-                expires: new Date(Date.now() + diet.bonusExpires)
-            }
-        });
     } else {
-        await tx.ledger.create({
-            data: {
-                userId,
-                cashChange: diet.cash,
-                bonusChange: diet.bonus,
-                type: "DEPOSIT",
-                note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
-                deposit: {
-                    create: {
-                        userId,
-                        dietName: diet.name,
-                        manualTimeStamp,
+        if (diet.bonusExpires) {
+            await tx.ledger.create({
+                data: {
+                    userId,
+                    cashChange: diet.cash,
+                    bonusChange: 0,
+                    type: "DEPOSIT",
+                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                    deposit: {
+                        create: {
+                            userId,
+                            dietName: diet.name,
+                            manualTimeStamp,
+                        }
                     }
                 }
-            }
-        });
+            });
+            await tx.bonusUnit.create({
+                data: {
+                    userId,
+                    origAmount: diet.bonus,
+                    remAmount: diet.bonus,
+                    expires: new Date(Date.now() + diet.bonusExpires)
+                }
+            });
+        } else {
+            await tx.ledger.create({
+                data: {
+                    userId,
+                    cashChange: diet.cash,
+                    bonusChange: diet.bonus,
+                    type: "DEPOSIT",
+                    note: `Diet: ${diet.name}, time: ${new Date().toISOString()}`,
+                    deposit: {
+                        create: {
+                            userId,
+                            dietName: diet.name,
+                            manualTimeStamp,
+                        }
+                    }
+                }
+            });
+        }
     }
-    await updateBalanceCache(userId);
+    await updateBalanceCache(userId, tx);
 }
