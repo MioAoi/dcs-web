@@ -26,10 +26,10 @@
   --half-white: #fff9;
   --color-shadow: #2224;
 
-  --shadow: 0.08rem 0.125rem var(--color-shadow);
-  --button-shadow: 0.063rem 0.1rem var(--color-shadow);
-  --radio-down: 0.08rem 0.125rem;
-  --button-down: 0.063rem 0.1rem;
+  --shadow: 0 0.125rem var(--color-shadow);
+  --button-shadow: 0 0.1rem var(--color-shadow);
+  --radio-down: 0.125rem;
+  --button-down: 0.1rem;
 
   --border-width: 0.16rem;
   --default-margin: 0.25rem;
@@ -131,7 +131,7 @@ button, .Button {
   padding: 0;
 }
 
-.prepare, .disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8); cursor: not-allowed; box-shadow: none; transform: translate(var(--button-down)); }
+.prepare, .disabled { background-color: rgb(from var(--color-disabled) r g b / 0.8); cursor: not-allowed; box-shadow: none; transform: translateY(var(--button-down)); }
 .disabled { color: white; }
 .prepare { color: var(--cnt-blue1); }
 .action2  { background-color: rgb(from var(--color-action) r g b / 0.8);    color: var(--color-back); }
@@ -251,7 +251,7 @@ textarea {
   flex-direction: column;
   align-items: flex-start;
   padding: var(--default-padding);
-  border: var(--border-width) solid var(--color-action);
+  border: var(--border-width) solid var(--cnt-blue1);
   border-radius: var(--default-border-radius);
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -260,10 +260,14 @@ textarea {
   line-break: loose;
 }
 
+.radio-card input {
+  display: none;
+}
+
 .radio-card:has(input:checked) {
   border-color: var(--color-prime);
   box-shadow: inset var(--shadow);
-  transform: translate(var(--radio-down));
+  transform: translateY(var(--radio-down));
 
   color: var(--color-prime);
 }
@@ -560,4 +564,10 @@ ul {
   .botPanel .key {
     grid-column: 1 / span 2; grid-row: 3;
   }
-  
+
+.feedback {
+  height: 1lh;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

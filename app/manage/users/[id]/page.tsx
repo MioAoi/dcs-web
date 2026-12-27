@@ -6,7 +6,7 @@ import ManualBalanceChangeForm from "@/components/ManualBalanceChangeForm";
 import { getCurrentUser } from "@/lib/auth";
 import RoleEditPanel from "@/components/RoleEditPanel";
 import UserOneline from "@/components/UserOneline";
-import DepositDietsPanel from "@/components/DepositDietsPanel";
+import { ManualDepositPanel } from "@/components/Deposits";
 import NavigateButton from "@/components/NavigateButton";
 import { formatFLTToMinutes } from "@/lib/datetime"
 import { getUserAvailDepositDiets } from "@/lib/users";
@@ -71,7 +71,7 @@ export default async function CurrentUserPage({
                 {enteredOrLeftInfo}
             </div>
 
-            <DepositDietsPanel userId={user.id} diets={await getUserAvailDepositDiets(user.id)} manual={true} />
+            <ManualDepositPanel userId={user.id} diets={await getUserAvailDepositDiets(user.id)} />
             <ManualBalanceChangeForm userId={user.id} adminOperates={adminOperates} />
 
             { currentUser.role === "ADMIN" && <RoleEditPanel userId={user.id} userCurrentRole={user.role} chargeMultiplier={user.chargeMultiplier} /> }
