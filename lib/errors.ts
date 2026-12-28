@@ -9,6 +9,7 @@ export type DomainErrorCode =
     | 'goods_nf'
     | 'data_ng'
     | 'too_long'
+    | 'username_ae'
 ;
 
 export class DomainError extends Error {

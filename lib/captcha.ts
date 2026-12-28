@@ -20,7 +20,7 @@ export function generateCaptcha() {
         size: 4,
         noise: 4,
         width: 250,
-        height: 70,
+        height: 100,
         color: true,
         charPreset: cjkSet
     });

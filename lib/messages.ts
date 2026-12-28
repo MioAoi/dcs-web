@@ -67,7 +67,7 @@ export const messages = {
     e404_order:
         "订单不存在",
 
-    e409_regUsername: 
+    e409_username: 
         "用户名已存在",
     e409_manualDeposit:
         "这笔钱已经上过账了",

@@ -11,7 +11,8 @@ const responses: Record<DomainErrorCode, { status: number; message: string }> = 
     'deposit_diet_nf': { status: 404, message: messages.e404_depositDiet },
     'goods_nf': { status: 404, message: messages.e404_goods },
     'data_ng': { status: 400, message: messages.e400 },
-    'too_long': { status: 400, message: messages.e400_tooLong }
+    'too_long': { status: 400, message: messages.e400_tooLong },
+    'username_ae': { status: 409, message: messages.e409_username }
 };
 
 export function getHttpErrorResponse(error: DomainError) {
