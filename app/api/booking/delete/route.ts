@@ -6,7 +6,7 @@ export const DELETE = withStaff(async (req: Request) => {
     const body = await req.json();
     const { id } = body;
     if (!id) {
-        return Response.json({ error: messages.e400_missing }, { status: 400 });
+        return Response.json({ error: messages.e400 }, { status: 400 });
     }
     const deletedBooking = await prisma.booking.delete({
         where: { id }
