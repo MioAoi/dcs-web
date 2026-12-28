@@ -118,6 +118,7 @@ export async function completePayment(orderNo: string) {
     if (order.status === 'PAID')
         throw new DomainError('order_already_paid');
     const { purpose, goodsName } = order;
+
     await prisma.$transaction(async (tx) => {
         await tx.paymentOrder.update({
             where: {
@@ -146,6 +147,5 @@ export async function completePayment(orderNo: string) {
                 }
             });
         }
-        await updateBalanceCache(order.userId);
     }); 
 }
