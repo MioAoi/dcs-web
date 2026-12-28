@@ -20,8 +20,6 @@ export const messages = {
         "数值格式不正确",
     e400_tooLong:
         "输入过长",
-    e400_missing:
-        "缺少必要参数",
     e400_file:
         "上传的文件无效",
     e400_user:
@@ -32,6 +30,8 @@ export const messages = {
         "订单已完成",
     e400:
         "请求参数错误",
+    e400_image:
+        "图片格式不正确",
 
     e401: 
         "未登录",
