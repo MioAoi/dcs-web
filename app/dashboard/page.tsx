@@ -25,7 +25,7 @@ export default async function Dashboard() {
     const userPass = await getUserPass(user.id);
     const balance = await getBalance(user.id);
     const recent30dSpent = await getUserTotalSpent(user.id, new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), new Date());
-
+    const userCertified = (balance.total >= admissionBalance) && user.qqid;
     const timeString = formatFLTToMinutes(now, false);
 
     const announcements: { message4All: string[], message4Paid: string[] } = JSON.parse(fs.readFileSync(path.join(process.cwd(), "profiles", "announcements.json"), "utf-8"));
@@ -50,8 +50,8 @@ export default async function Dashboard() {
                 <span>{greeting()}，{displayName}</span>
                 <span className="info-value bear-right">{timeString}</span>
             </div>
-            <UserPricingSummary userId={user.id} />
-            <div className="master-width windowlike" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", columnGap: "1rem" }}>
+            {userCertified && <UserPricingSummary userId={user.id} />}
+            {userCertified && <div className="master-width windowlike" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", columnGap: "1rem" }}>
                 <div>
                     总余额<br/>
                     <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className={balance.total >= admissionBalance ? "info-value" : "money-owe"}>{formatMoneyFen(balance.total ?? 0)}</span></div>
@@ -68,7 +68,7 @@ export default async function Dashboard() {
                     30d 消费<br/>
                     <div className="nulldiv" style={{ display: "flex", justifyContent: "right" }}><span className="info-value">{formatMoneyFen(recent30dSpent)}</span></div>
                 </div>
-            </div>
+            </div>}
             { userPass && <PassLiteCard /> }
             <div className="master-width windowlike generic-vert-grid">
                 <div className="bipartite">
@@ -113,7 +113,7 @@ export default async function Dashboard() {
                 {announcements.message4All.map((msg, index) => (
                     <span key={index} >{msg}<br/></span>
                 ))}
-                {user.balance >= admissionBalance && announcements.message4Paid.map((msg, index) => (
+                {userCertified && announcements.message4Paid.map((msg, index) => (
                     <span key={index} >{msg}<br/></span>
                 ))}
             </div>

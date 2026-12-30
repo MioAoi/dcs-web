@@ -6,7 +6,7 @@ import { formatRelativeFLTToMinutes } from "@/lib/datetime";
 import SvgIcon from "./SvgIcon";
 import type { Booking, Visit } from "@/generated/prisma/client"
 
-export default async function PresentUser({ user, visit, booking, manageView, antcpCharge, bookedConsoleDesc, }: { 
+export default function PresentUser({ user, visit, booking, manageView, antcpCharge, bookedConsoleDesc, }: { 
     user: {
         id: number;
         username: string;
